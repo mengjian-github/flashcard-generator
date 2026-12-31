@@ -78,6 +78,11 @@ body {
   .fc-wrap {
     width: calc(100% - 32px);
   }
+  /* The page's main column already carries the phone inset; do not inset twice. */
+  main .fc-wrap {
+    width: 100%;
+    max-width: none;
+  }
 }
 
 /* ---- Header: the red stage -------------------------------------------- */
@@ -1104,6 +1109,9 @@ body {
 /* ---- Pricing ----------------------------------------------------------- */
 .fc-price-head {
   padding: 40px 0 8px;
+}
+.fc-price-head h1,
+.fc-price-head .fc-lede {
   max-width: 760px;
 }
 .fc-price-wrap {
