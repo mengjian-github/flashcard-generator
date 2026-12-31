@@ -18,11 +18,11 @@
       "provider": "stripe"
     },
     {
-      "label": "Get Pro yearly",
+      "label": "Get Pro annual",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "pro_yearly",
+      "product": "pro-annual",
       "provider": "stripe"
     },
     {
@@ -34,11 +34,11 @@
       "provider": "stripe"
     },
     {
-      "label": "Get Studio yearly",
+      "label": "Get Studio annual",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "studio_yearly",
+      "product": "studio-annual",
       "provider": "stripe"
     }
   ],

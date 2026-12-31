@@ -1,0 +1,288 @@
+{
+  "title": "AI Flashcard Maker for Anki: Notes or PDF to a Deck",
+  "description": "Rule-based flashcard maker for Anki: reads term and definition lines, colon lines and questions in your notes or text PDF, never invents facts. Free CSV export; Pro adds Anki-ready TSV with custom card templates. No sign-up.",
+  "h1": "AI Flashcard Maker for Anki: Your Notes or Text PDF into Cards You Can Import",
+  "heroText": "Paste your notes or open a text PDF and this flashcard maker pulls out the term and definition pairs, colon lines and question-shaped sentences already in your material. Nothing is invented: the generator works by rules, so the same text always gives the same deck. Study it here with the keyboard, mark cards Mastered or Practice again, re-drill the missed ones, then export a two-column CSV for free or an Anki-ready TSV with custom card templates on Pro. No sign-up, and every file stays in your browser.",
+  "ctas": [
+    {
+      "label": "Paste notes or upload a text PDF",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "Compare free and Pro",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Paste your material, get a deck you can check",
+      "body": "The generator reads what is already written in your notes: **Term: definition** and **Term — definition** lines, `X is Y` sentences, question lines with their answer on the next line, and headings followed by a short definition. Every card keeps the source line it came from, so you can flip it, edit it or delete it before you export. [Flashcard Generator](/) is an independent product, not affiliated with Anki.",
+      "items": [
+        {
+          "title": "Rules, not invention",
+          "body": "The same notes always produce the same cards in the same order, and every card can be traced back to a sentence you wrote. If a pattern is not in your text, no card is made for it."
+        },
+        {
+          "title": "Nothing leaves your device",
+          "body": "The text PDF is read in your browser and the deck is stored there too. There is no upload step and no account wall between the paste and the deck."
+        }
+      ]
+    },
+    {
+      "id": "what-it-reads",
+      "title": "What a line in your notes becomes",
+      "body": "These are the patterns the rule-based generator looks for. Anything else in your notes is left alone rather than turned into a guess.",
+      "table": {
+        "caption": "Note lines and the card each one produces",
+        "columns": [
+          "Line in your notes",
+          "Card front",
+          "Card back"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mitosis: division producing two identical daughter cells",
+              "Mitosis",
+              "Division producing two identical daughter cells"
+            ]
+          },
+          {
+            "cells": [
+              "Osmosis is the movement of water across a membrane",
+              "Osmosis",
+              "The movement of water across a membrane"
+            ]
+          },
+          {
+            "cells": [
+              "When does crossing over happen?",
+              "When does crossing over happen?",
+              "Answer line that follows the question in your notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "free-vs-pro",
+      "title": "CSV for free, Anki-ready TSV on Pro",
+      "body": "Both exports come from the same deck. The free CSV opens in Excel, Numbers or Google Sheets and can be mapped into Anki with a spreadsheet-to-Anki import; Pro adds a direct TSV file written for Anki's import screen, with your own card templates. [Compare every plan and limit](/pricing/).",
+      "table": {
+        "columns": [
+          "Export or feature",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Two-column CSV (front, back)",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Anki-ready TSV import file",
+              "Not included",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Custom card templates",
+              "Not included",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Generate, edit, keyboard review, re-drill missed cards, saved progress",
+              "Yes, no sign-up",
+              "Yes, no sign-up"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "study-loop",
+      "title": "Review the deck before it goes to Anki",
+      "body": "The review loop runs on this page so you can check cards before you import them anywhere. Flip a card with the keyboard, mark it **Mastered** or **Practice again**, and a second pass shows only the cards you missed. Marks, the missed-card set and your place are saved in this browser, so progress survives a refresh without a sign-up; it does not sync to another device.",
+      "items": [
+        {
+          "title": "Re-drill until the list is empty",
+          "body": "Each pass narrows to the cards still marked Practice again, so the last minutes go to what beat you first."
+        },
+        {
+          "title": "Edit before you export",
+          "body": "Fix a back, delete a weak card or add one by hand, then export the deck as CSV or TSV."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "What the paid plans add",
+      "body": "The free plan keeps the whole loop and the CSV export. Pro is for a whole course's material and the direct Anki TSV; Studio raises the ceiling for several subjects. [Every plan and limit is on the pricing page](/pricing/).",
+      "table": {
+        "columns": [
+          "Plan",
+          "Price",
+          "What it raises"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "50 pages and 80,000 characters per run, CSV export"
+            ]
+          },
+          {
+            "cells": [
+              "Pro",
+              "$7.99 a month or $79.90 a year",
+              "200 pages per document, 250,000 characters, 5 documents per deck, 50 saved decks, custom templates and Anki-ready TSV"
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "$14.99 a month or $149.90 a year",
+              "500 pages per document, 600,000 characters, 15 documents per deck, 200 saved decks, everything in Pro"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "limits",
+      "title": "Scanned PDFs and other limits",
+      "body": "A scanned PDF is a picture with no text layer, so there is nothing for the generator to read; convert it to a text PDF first or type the important lines into the notes box. A file over the plan's page or character limit stops before the run starts and names the excess, so you can split it by chapter or [compare the plans](/pricing/). Flashcard Generator is an independent product and is not affiliated with or endorsed by Anki.",
+      "items": [
+        {
+          "title": "Text PDF or pasted notes",
+          "body": "Both go through the same rules, so a chapter typed or pasted from a lecture slide gives the same kind of deck as a text PDF."
+        },
+        {
+          "title": "Where the deck is saved",
+          "body": "Decks and study progress stay in this browser on this device; clearing site data clears them."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "Answers about the generator, the exports and Anki."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this flashcard maker really AI?",
+      "answer": "It is an AI-style generator that works by rules, not a language model: it reads the term and definition patterns, colon lines and question-shaped sentences already in your notes or text PDF. Nothing is invented, every card can be traced to its source line, and the same text always gives the same deck."
+    },
+    {
+      "question": "How do I get the cards into Anki?",
+      "answer": "On the free plan, export the two-column CSV (front, back) and use a spreadsheet-to-Anki import or map the columns in Anki's importer. On Pro, export the Anki-ready TSV file directly and import it with your own card templates."
+    },
+    {
+      "question": "Can I import a PDF straight into Anki?",
+      "answer": "Anki does not read a PDF into cards by itself. This page reads your text PDF or notes into an editable deck first, lets you check and fix each card, and then exports CSV or TSV for Anki."
+    },
+    {
+      "question": "Can it read a scanned PDF or a photo of notes?",
+      "answer": "No. A scanned PDF is an image with no text layer, so there is nothing to parse. Convert it to a text PDF first, or paste the important lines into the notes box."
+    },
+    {
+      "question": "Do I need an account to generate, study or export CSV?",
+      "answer": "No. Generating, editing, flipping with the keyboard, marking cards Mastered or Practice again, re-drilling missed cards, keeping progress in this browser and exporting the CSV all work without a sign-up. An account is only needed to buy a paid plan."
+    },
+    {
+      "question": "Is Flashcard Generator affiliated with Anki?",
+      "answer": "No. Flashcard Generator is an independent product and is not affiliated with, sponsored by or endorsed by Anki; Anki is named only to describe the TSV export format it accepts."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://flashcardgenerator.online/ai-flashcard-maker-anki/#app",
+        "name": "AI Flashcard Maker for Anki",
+        "url": "https://flashcardgenerator.online/ai-flashcard-maker-anki/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "isAccessibleForFree": true,
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7.99",
+            "priceCurrency": "USD",
+            "eligibleDuration": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "14.99",
+            "priceCurrency": "USD",
+            "eligibleDuration": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Flashcard Generator",
+          "url": "https://flashcardgenerator.online/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://flashcardgenerator.online/ai-flashcard-maker-anki/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this flashcard maker really AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It works by rules, not a language model: it reads term and definition patterns, colon lines and question-shaped sentences in your notes or text PDF, invents nothing, and the same text always gives the same deck."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get the cards into Anki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export the free two-column CSV for a spreadsheet-to-Anki import, or export the Anki-ready TSV with custom card templates on Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Flashcard Generator affiliated with Anki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Flashcard Generator is an independent product, not affiliated with or endorsed by Anki."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

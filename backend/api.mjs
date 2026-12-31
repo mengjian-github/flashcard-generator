@@ -272,11 +272,11 @@ function splitPlanParam(planParam, periodParam) {
   const raw = String(planParam || '').toLowerCase().trim();
   let tier = raw;
   let period = String(periodParam || '').toLowerCase().trim();
-  if (tier.endsWith('_yearly') || tier.endsWith('_annual')) {
-    tier = tier.replace(/_(yearly|annual)$/, '');
+  if (/[-_](yearly|annual)$/.test(tier)) {
+    tier = tier.replace(/[-_](yearly|annual)$/, '');
     period = 'annual';
-  } else if (tier.endsWith('_monthly')) {
-    tier = tier.replace(/_monthly$/, '');
+  } else if (/[-_]monthly$/.test(tier)) {
+    tier = tier.replace(/[-_]monthly$/, '');
     period = 'monthly';
   }
   if (period === 'year' || period === 'yearly') period = 'annual';

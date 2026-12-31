@@ -246,7 +246,7 @@ async function run() {
     yearlyVisible > 0 &&
     yearlyHidden === 0 &&
     /79\.90/.test(yearlyText) &&
-    ["pro", "pro_yearly", "studio", "studio_yearly"].every((p) => allProducts.includes(p));
+    ["pro", "pro-annual", "studio", "studio-annual"].every((p) => allProducts.includes(p));
   record("pricing billing toggle", toggleOk, `monthly=${monthlyVisible} yearly=${yearlyVisible} afterToggleMonthly=${yearlyHidden} products=${allProducts.join(",")}`);
   const hrefsOk = await page.locator('a[data-shipsite-checkout]').evaluateAll((els) =>
     els.every((e) => {

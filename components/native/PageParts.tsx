@@ -85,7 +85,14 @@ export function TableBlock({ table }: { table: unknown }) {
         )}
         <tbody>
           {rows.map((r, i) => {
-            const cells = Array.isArray(r) ? r : (r && typeof r === "object" ? Object.values(r as object) : [r]);
+            const rowObj = r && typeof r === "object" && !Array.isArray(r) ? (r as Record<string, unknown>) : null;
+            const cells = Array.isArray(r)
+              ? r
+              : rowObj && Array.isArray(rowObj.cells)
+                ? (rowObj.cells as unknown[])
+                : rowObj
+                  ? Object.values(rowObj)
+                  : [r];
             return (
               <tr key={i}>
                 {cells.map((c, j) => (
