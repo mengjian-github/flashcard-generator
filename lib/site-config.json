@@ -6,726 +6,311 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Flashcard Generator: Free Cards from a PDF or Notes",
-    "description": "Paste your notes or upload a text PDF and get an editable flashcard deck in one click. Flip cards, drill missed ones, keep progress, export CSV — free, no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "fb94f635f556f1da7a3e489426b2e53f8e6acbb2dcef6b6bd83062480f04173d",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:bd5cd07e1a410aa515b206df2f64ac3fbf78c996316e1806db5dd0d27c006ffb",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Flashcard Generator Pricing: Free, Pro and Studio Plans",
-    "description": "Free to generate and study decks in your browser. Pro and Studio add larger decks, merged documents, card templates and Anki-ready TSV export.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "2e4c0a388cceb23535563e61c634b95b745e40f44bd8ced8c145ba683f32d7d1",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:8357a7b66b5ac080005c1458d66196756bbf5ce350289a608372af870fbce984",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Flashcard Generator Contact: Report a Deck or Billing Question",
-    "description": "Write to Flashcard Generator through the contact form about a wrong card, a missing feature, a Pro or Studio charge, or a privacy request. Include your input and order.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Flashcard Generator Contact: Report a Deck or Billing Question",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e0869aaa4afea1895a411c57d37e753592de273faece616eeaa31b52fd850db1",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a92a16855ea80ed4e93e5a1c46b376e52ddbabc300aab912952c51dd4aa90c5f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Flashcard Generator Privacy Policy: What Happens to Your Notes",
-    "description": "How Flashcard Generator handles your documents and account data: your files are read in your browser and are not uploaded, and what is stored if you sign in.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Flashcard Generator Privacy Policy: What Happens to Your Notes",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5b40d3c5dc5b41d9ba55efa711ce3d4ba4c16fca83be40f6636f9ef62caac26a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e163df71f6f46a3e1f76876cba4b3a6a8a629dc3a86a48084063a9a58c2fca07",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Flashcard Generator Terms of Use",
-    "description": "The terms for using Flashcard Generator: your notes stay yours, the cards are study aids, accounts and paid plans, and the limits of what the site promises.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Flashcard Generator Terms of Use",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b176ff4c7ca036b34eb9c53759a8c13f47da3930dc0c3f0c21e4e6babf8fdb99",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:742abf504dc571abb5c89b32c1c6c8399fd87da72fd4a0a250cfb621cd91e397",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Flashcard Generator Cookie Policy",
-    "description": "The cookies Flashcard Generator sets, why each one exists, and how to clear the deck and progress stored in your browser.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Flashcard Generator Cookie Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f6974c1653cce58ceace856e37fc662be9f56465967bd440f74c60ff90473db6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:dcd973433c8a34fdc2fdbb9f2e9a715b47b4030075907241ba7c44d9b52270fd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Flashcard Generator Refund Policy",
-    "description": "How cancellations and refunds work for the Pro and Studio plans, what to include in a request, and what happens to your decks after you cancel.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Flashcard Generator Refund Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ff9058b9562b954478d97d42075b5eb45000b7bc3b6a87b00020ce200c8b0051",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b206fa372134290a66dd5c7caece8d2c1f4e23a84eeb0e5ff76a7232858e6a94",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Flashcard Generator: Free Cards from a PDF or Notes",
+      "description": "Paste your notes or upload a text PDF and get an editable flashcard deck in one click. Flip cards, drill missed ones, keep progress, export CSV — free, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "fb94f635f556f1da7a3e489426b2e53f8e6acbb2dcef6b6bd83062480f04173d",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:bd5cd07e1a410aa515b206df2f64ac3fbf78c996316e1806db5dd0d27c006ffb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Flashcard Generator Pricing: Free, Pro and Studio Plans",
+      "description": "Free to generate and study decks in your browser. Pro and Studio add larger decks, merged documents, card templates and Anki-ready TSV export.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "2e4c0a388cceb23535563e61c634b95b745e40f44bd8ced8c145ba683f32d7d1",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:8357a7b66b5ac080005c1458d66196756bbf5ce350289a608372af870fbce984",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Flashcard Generator Contact: Report a Deck or Billing Question",
+      "description": "Write to Flashcard Generator through the contact form about a wrong card, a missing feature, a Pro or Studio charge, or a privacy request. Include your input and order.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Flashcard Generator Contact: Report a Deck or Billing Question",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e0869aaa4afea1895a411c57d37e753592de273faece616eeaa31b52fd850db1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a92a16855ea80ed4e93e5a1c46b376e52ddbabc300aab912952c51dd4aa90c5f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Flashcard Generator Privacy Policy: What Happens to Your Notes",
+      "description": "How Flashcard Generator handles your documents and account data: your files are read in your browser and are not uploaded, and what is stored if you sign in.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Flashcard Generator Privacy Policy: What Happens to Your Notes",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5b40d3c5dc5b41d9ba55efa711ce3d4ba4c16fca83be40f6636f9ef62caac26a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e163df71f6f46a3e1f76876cba4b3a6a8a629dc3a86a48084063a9a58c2fca07",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Flashcard Generator Terms of Use",
+      "description": "The terms for using Flashcard Generator: your notes stay yours, the cards are study aids, accounts and paid plans, and the limits of what the site promises.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Flashcard Generator Terms of Use",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b176ff4c7ca036b34eb9c53759a8c13f47da3930dc0c3f0c21e4e6babf8fdb99",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:742abf504dc571abb5c89b32c1c6c8399fd87da72fd4a0a250cfb621cd91e397",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Flashcard Generator Cookie Policy",
+      "description": "The cookies Flashcard Generator sets, why each one exists, and how to clear the deck and progress stored in your browser.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Flashcard Generator Cookie Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f6974c1653cce58ceace856e37fc662be9f56465967bd440f74c60ff90473db6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:dcd973433c8a34fdc2fdbb9f2e9a715b47b4030075907241ba7c44d9b52270fd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Flashcard Generator Refund Policy",
+      "description": "How cancellations and refunds work for the Pro and Studio plans, what to include in a request, and what happens to your decks after you cancel.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Flashcard Generator Refund Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ff9058b9562b954478d97d42075b5eb45000b7bc3b6a87b00020ce200c8b0051",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b206fa372134290a66dd5c7caece8d2c1f4e23a84eeb0e5ff76a7232858e6a94",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f4f1f0",
-  "surface": "#ffffff",
-  "text": "#14161c",
-  "accent": "#a5132b",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "One filled primary button (.ss-primary): min-height 52px、#A5",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool-opening",
-    "how-it-works-file-limits",
-    "study-loop-eae2e2",
-    "worked-example-pro",
-    "faq",
-    "actions-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.3,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 74,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f4f1f0",
     "surface": "#ffffff",
     "text": "#14161c",
     "accent": "#a5132b",
-    "secondary": "#0f5c46",
-    "gradient": {
-      "angle": 195,
-      "from": "#ebd6d8",
-      "to": "#dcaeb5"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "One filled primary button (.ss-primary): min-height 52px、#A5",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool-opening",
+      "how-it-works-file-limits",
+      "study-loop-eae2e2",
+      "worked-example-pro",
+      "faq",
+      "actions-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 74,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f4f1f0",
+      "surface": "#ffffff",
+      "text": "#14161c",
+      "accent": "#a5132b",
+      "secondary": "#0f5c46",
+      "gradient": {
+        "angle": 195,
+        "from": "#ebd6d8",
+        "to": "#dcaeb5"
+      },
+      "font": "\"Golos Text\", \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Wix Madefor Display\", \"Spline Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
     },
-    "font": "\"Golos Text\", \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
-    "headingFont": "\"Wix Madefor Display\", \"Spline Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "cards": "",
-    "steps": "",
-    "table": "",
-    "faq": "",
-    "actions": "",
-    "input": "",
-    "select": "",
-    "primary": "",
-    "secondary": "",
-    "notReady": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.05,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "cards": "",
+      "steps": "",
+      "table": "",
+      "faq": "",
+      "actions": "",
+      "input": "",
+      "select": "",
+      "primary": "",
+      "secondary": "",
+      "notReady": ""
     },
-    "headingTracking": "-0.02em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0.7,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your notes already hold the deck.",
-    "lede": "Paste a page or drop a text PDF and get front-and-back cards you can flip, mark and export — free, in your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "常规单行页眉在深红舞台上：左端卡纸标记 + Flashcard Generator 字标，紧邻 Home / Conta"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.05,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "只放冻结 H1（Wix Madefor Display 700，白色，约 34px，1440 下最多两行）贴内容左缘，坐",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "一整块横贯内容宽的白色卡纸工作台（2px #8A0F24 外缘、14px 圆角、24px 内边距）：左内侧是粘贴笔记的文",
-        "source": "tool",
-        "emphasis": "lead",
-        "capability": "flashcard-generator"
-      },
-      {
-        "type": "statusStrip",
-        "variant": "贴工作台下缘的 #EAE2E2 一行 role=status 活文本（14px）：空闲说需要什么输入，运行报当下阶段与一",
-        "source": "tool"
-      },
-      {
-        "type": "row",
-        "variant": "卡纸底上的第一道阅读带，两栏顶部对齐，节与节之间只靠色阶与留白分隔",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "节标题与导语在上，五个普通数字拍（与正文同字号 17px 的深红数字，不补零、不加圈）标题在上、说明在下；随后八条说明拆",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "八条拒绝与修法行，整组落在 #EAE2E2 平涂色带上（12px 圆角、24px 内边距）：每条标题点名失败情形（扫描件",
-                "source": "file-limits"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "variant": "一档色带 + 一条 3px 顶红线：#EAE2E2 平涂带（14px 圆角、28px 内边距），左列学习闭环，右列栏宽图",
-        "children": [
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "七条学习闭环行，标题在上、一句说明在下；Space / M / A 三枚按键用代码绘制的键帽（圆角 6px、2px 墨边",
-                    "source": "study-loop"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "栏宽图库实拍 /images/study-desk-notes.jpg：12px 圆角、无描边、不叠字，图下 14px",
-                    "source": "study-loop"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "table",
-                "variant": "实算示例节：三张卡的对照表（表头下 2px 墨线、偶行 #EAE2E2、正面与翻面两列、caption 全宽左对齐）；表",
-                "source": "worked-example"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "付费档权益整组落在深红 #A5132B 平涂带上（14px 圆角、24px 内边距、白字）：权益与限制按原文逐条呈现，末",
-                "source": "pro"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "单列原生 details/summary：无框、无分割线、无底色；summary ≥48px 高、19px 700 墨字",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "全页唯一收尾带：深红 #A5132B 平涂大圆角块（14px、28px 内边距）横贯内容宽，左端一枚 4px 白色卡角折",
-        "label": "Paste notes or upload a PDF"
-      },
-      {
-        "type": "footer",
-        "variant": "卡纸底页脚（靠色阶与留白与上方分隔）：左列卡纸标记、Flashcard Generator 字标与 footer_not"
+      "headingTracking": "-0.02em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0.7,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "页眉下同一片深红舞台上的一行紧凑白色题名（冻结 H1）贴内容左缘；舞台连续铺到套餐卡片底部，题名与卡片之间没有导语段或图",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "kit Plans 包住 PlanCard 三张（Free / Pro / Studio），顶部一枚 Monthly ·",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "一张对照表：表头下 2px 墨线，Pro 列压 #EAE2E2 色阶，行按单次容量、多文档、模板与导出分组；captio",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "variant": "单列原生 details/summary，问上答下，无框无分割线；保留指向 /refund/、/terms/ 与 /co",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "全页唯一收尾带：深红 #A5132B 平涂大圆角块（14px、28px 内边距），左端 4px 白色卡角折线，带内一条白",
-          "label": "Build your first deck free"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your notes already hold the deck.",
+      "lede": "Paste a page or drop a text PDF and get front-and-back cards you can flip, mark and export — free, in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘，下方立即进入表单与说明两栏；题名上方不放眉标、图标或图片。",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "variant": "表单在左、说明在右，两栏顶部对齐；手机先表单后说明，长说明与帮不上的情形落到两栏之下",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "form",
-                  "variant": "白卡纸表单面（12px 圆角、顶部 4px 红线、24px 内边距），form data-shipsite-contac",
-                  "label": "Send message",
-                  "capability": "contact-message",
-                  "children": [
-                    {
-                      "type": "input",
-                      "label": "Your name",
-                      "name": "name",
-                      "required": true,
-                      "inputType": "text"
-                    },
-                    {
-                      "type": "input",
-                      "label": "The email you want the reply at",
-                      "name": "email",
-                      "placeholder": "name@example.com",
-                      "required": true,
-                      "inputType": "email"
-                    },
-                    {
-                      "type": "input",
-                      "label": "Your order or the input you are writing about",
-                      "name": "reference",
-                      "placeholder": "Order number, or the PDF or notes you used",
-                      "inputType": "text"
-                    },
-                    {
-                      "type": "textarea",
-                      "label": "What happened",
-                      "name": "message",
-                      "placeholder": "What the deck did, which card or charge, and what you expected.",
-                      "required": true
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "右侧说明：无框题文行，标题 19px 700、正文 17px/1.62；落在 #EAE2E2 平涂色带上，与左侧表单共享",
-                  "source": "what-to-write-about"
-                },
-                {
-                  "type": "cards",
-                  "variant": "紧跟同一栏的居中题文行，不另起卡片；每条保留原文里关于订单或输入的提示。",
-                  "source": "how-to-write"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "variant": "两栏之下单独一段：帮助不上来的情形，卡纸底上无框题文行，两列排布（手机单列）",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "边界题文行，标题点名情形、一句正文说明为什么帮不上以及还能做什么；不戴图标砖、不加警示框。",
-              "source": "what-we-cannot-help-with"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘；上方无徽章、无日期块、无图片。",
-          "emphasis": "lead"
-        },
-        {
-          "type": "stack",
-          "variant": "法务阅读带：单栏居中阅读列（行宽 ≤74 字符），四节之间用 48px 留白与一档 #EAE2E2 色块交替分隔，不画分",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-is-processed"
-            },
-            {
-              "type": "prose",
-              "source": "what-is-kept"
-            },
-            {
-              "type": "prose",
-              "source": "cookies-and-analytics"
-            },
-            {
-              "type": "prose",
-              "source": "your-choices"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘；无徽章、无日期块、无图片。",
-          "emphasis": "lead"
-        },
-        {
-          "type": "stack",
-          "variant": "法务阅读带：单栏居中阅读列（行宽 ≤74 字符），四节之间用 48px 留白与一档 #EAE2E2 色块交替分隔，不画分",
-          "children": [
-            {
-              "type": "prose",
-              "source": "using-the-site"
-            },
-            {
-              "type": "prose",
-              "source": "the-cards"
-            },
-            {
-              "type": "prose",
-              "source": "accounts-and-payments"
-            },
-            {
-              "type": "prose",
-              "source": "liability-and-changes"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘；无徽章、无图片。",
-          "emphasis": "lead"
-        },
-        {
-          "type": "stack",
-          "variant": "法务阅读带：单栏居中阅读列（行宽 ≤74 字符），三节以留白分隔；「浏览器里存了什么」一节落在 #EAE2E2 色块上",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-is-set"
-            },
-            {
-              "type": "prose",
-              "source": "browser-storage"
-            },
-            {
-              "type": "prose",
-              "source": "controlling"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘；无徽章、无图片。",
-          "emphasis": "lead"
-        },
-        {
-          "type": "stack",
-          "variant": "法务阅读带：单栏居中阅读列（行宽 ≤74 字符），三节以留白分隔，退款后卡组仍在的一节落在 #EAE2E2 色块上",
-          "children": [
-            {
-              "type": "prose",
-              "source": "cancelling"
-            },
-            {
-              "type": "prose",
-              "source": "refunds"
-            },
-            {
-              "type": "prose",
-              "source": "after-a-refund"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -854,592 +439,1033 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "页眉下同一片深红舞台上的一行紧凑白色题名（冻结 H1）贴内容左缘；舞台连续铺到套餐卡片底部，题名与卡片之间没有导语段或图",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "kit Plans 包住 PlanCard 三张（Free / Pro / Studio），顶部一枚 Monthly ·",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "一张对照表：表头下 2px 墨线，Pro 列压 #EAE2E2 色阶，行按单次容量、多文档、模板与导出分组；captio",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "variant": "单列原生 details/summary，问上答下，无框无分割线；保留指向 /refund/、/terms/ 与 /co",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "全页唯一收尾带：深红 #A5132B 平涂大圆角块（14px、28px 内边距），左端 4px 白色卡角折线，带内一条白",
+            "label": "Build your first deck free"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘，下方立即进入表单与说明两栏；题名上方不放眉标、图标或图片。",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "variant": "表单在左、说明在右，两栏顶部对齐；手机先表单后说明，长说明与帮不上的情形落到两栏之下",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "白卡纸表单面（12px 圆角、顶部 4px 红线、24px 内边距），form data-shipsite-contac",
+                    "label": "Send message",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true,
+                        "inputType": "text"
+                      },
+                      {
+                        "type": "input",
+                        "label": "The email you want the reply at",
+                        "name": "email",
+                        "placeholder": "name@example.com",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your order or the input you are writing about",
+                        "name": "reference",
+                        "placeholder": "Order number, or the PDF or notes you used",
+                        "inputType": "text"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "What happened",
+                        "name": "message",
+                        "placeholder": "What the deck did, which card or charge, and what you expected.",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "右侧说明：无框题文行，标题 19px 700、正文 17px/1.62；落在 #EAE2E2 平涂色带上，与左侧表单共享",
+                    "source": "what-to-write-about"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "紧跟同一栏的居中题文行，不另起卡片；每条保留原文里关于订单或输入的提示。",
+                    "source": "how-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "两栏之下单独一段：帮助不上来的情形，卡纸底上无框题文行，两列排布（手机单列）",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "边界题文行，标题点名情形、一句正文说明为什么帮不上以及还能做什么；不戴图标砖、不加警示框。",
+                "source": "what-we-cannot-help-with"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘；上方无徽章、无日期块、无图片。",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
+            "variant": "法务阅读带：单栏居中阅读列（行宽 ≤74 字符），四节之间用 48px 留白与一档 #EAE2E2 色块交替分隔，不画分",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-is-processed"
+              },
+              {
+                "type": "prose",
+                "source": "what-is-kept"
+              },
+              {
+                "type": "prose",
+                "source": "cookies-and-analytics"
+              },
+              {
+                "type": "prose",
+                "source": "your-choices"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘；无徽章、无日期块、无图片。",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
+            "variant": "法务阅读带：单栏居中阅读列（行宽 ≤74 字符），四节之间用 48px 留白与一档 #EAE2E2 色块交替分隔，不画分",
+            "children": [
+              {
+                "type": "prose",
+                "source": "using-the-site"
+              },
+              {
+                "type": "prose",
+                "source": "the-cards"
+              },
+              {
+                "type": "prose",
+                "source": "accounts-and-payments"
+              },
+              {
+                "type": "prose",
+                "source": "liability-and-changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘；无徽章、无图片。",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
+            "variant": "法务阅读带：单栏居中阅读列（行宽 ≤74 字符），三节以留白分隔；「浏览器里存了什么」一节落在 #EAE2E2 色块上",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-is-set"
+              },
+              {
+                "type": "prose",
+                "source": "browser-storage"
+              },
+              {
+                "type": "prose",
+                "source": "controlling"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "卡纸底上一行紧凑墨色题名（冻结 H1）贴内容左缘；无徽章、无图片。",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
+            "variant": "法务阅读带：单栏居中阅读列（行宽 ≤74 字符），三节以留白分隔，退款后卡组仍在的一节落在 #EAE2E2 色块上",
+            "children": [
+              {
+                "type": "prose",
+                "source": "cancelling"
+              },
+              {
+                "type": "prose",
+                "source": "refunds"
+              },
+              {
+                "type": "prose",
+                "source": "after-a-refund"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "常规单行页眉在深红舞台上：左端卡纸标记 + Flashcard Generator 字标，紧邻 Home / Conta"
+          },
+          {
+            "type": "hero",
+            "variant": "只放冻结 H1（Wix Madefor Display 700，白色，约 34px，1440 下最多两行）贴内容左缘，坐",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "一整块横贯内容宽的白色卡纸工作台（2px #8A0F24 外缘、14px 圆角、24px 内边距）：左内侧是粘贴笔记的文",
+            "source": "tool",
+            "emphasis": "lead",
+            "capability": "flashcard-generator"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "贴工作台下缘的 #EAE2E2 一行 role=status 活文本（14px）：空闲说需要什么输入，运行报当下阶段与一",
+            "source": "tool"
+          },
+          {
+            "type": "row",
+            "variant": "卡纸底上的第一道阅读带，两栏顶部对齐，节与节之间只靠色阶与留白分隔",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "节标题与导语在上，五个普通数字拍（与正文同字号 17px 的深红数字，不补零、不加圈）标题在上、说明在下；随后八条说明拆",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "八条拒绝与修法行，整组落在 #EAE2E2 平涂色带上（12px 圆角、24px 内边距）：每条标题点名失败情形（扫描件",
+                    "source": "file-limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "一档色带 + 一条 3px 顶红线：#EAE2E2 平涂带（14px 圆角、28px 内边距），左列学习闭环，右列栏宽图",
+            "children": [
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 7,
+                    "children": [
+                      {
+                        "type": "cards",
+                        "variant": "七条学习闭环行，标题在上、一句说明在下；Space / M / A 三枚按键用代码绘制的键帽（圆角 6px、2px 墨边",
+                        "source": "study-loop"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 5,
+                    "children": [
+                      {
+                        "type": "media",
+                        "variant": "栏宽图库实拍 /images/study-desk-notes.jpg：12px 圆角、无描边、不叠字，图下 14px",
+                        "source": "study-loop"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "实算示例节：三张卡的对照表（表头下 2px 墨线、偶行 #EAE2E2、正面与翻面两列、caption 全宽左对齐）；表",
+                    "source": "worked-example"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "付费档权益整组落在深红 #A5132B 平涂带上（14px 圆角、24px 内边距、白字）：权益与限制按原文逐条呈现，末",
+                    "source": "pro"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "单列原生 details/summary：无框、无分割线、无底色；summary ≥48px 高、19px 700 墨字",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "全页唯一收尾带：深红 #A5132B 平涂大圆角块（14px、28px 内边距）横贯内容宽，左端一枚 4px 白色卡角折",
+            "label": "Paste notes or upload a PDF"
+          },
+          {
+            "type": "footer",
+            "variant": "卡纸底页脚（靠色阶与留白与上方分隔）：左列卡纸标记、Flashcard Generator 字标与 footer_not"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Send the owner a message from the contact page",
-    "summary": "Checks the visitor's name, reply email and message, tidies the text and hands it to the site's contact endpoint; the status line reports whether the message was sent.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "What you type is sent once to the site's contact endpoint and is not stored in this browser's deck storage.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
-      },
-      {
-        "id": "reference",
-        "kind": "text",
-        "label": "Your order or the input you are writing about"
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "What happened",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Message sent"
-      }
-    ],
-    "states": {
-      "idle": "Tell us which deck or charge the message is about and what went wrong.",
-      "working": "Sending your message. Hold on a moment.",
-      "success": "Message sent. The reply comes to the email you gave.",
-      "error": "The message could not be sent. Check the email address and try again.",
-      "empty": "Add a name, a reply email and a short description so we can look into it."
-    },
-    "validation": [
-      {
-        "id": "email-shape",
-        "rule": "The email field holds one address with an @ and a domain.",
-        "message": "Write one email address we can reply to, like name@example.com."
-      },
-      {
-        "id": "message-required",
-        "rule": "The message field has at least 20 characters after trimming.",
-        "message": "Add a sentence or two about what happened."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 8000,
-      "notes": "Plain text only; one message per submission."
-    },
-    "telemetry": [
-      "contact-submit"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "flashcard-generator",
-    "title": "Flashcard generator from notes or a text PDF",
-    "jtbd": "Read the pasted notes or the uploaded text PDF in the browser, pull out front/back cards by rules (a label followed by a colon, an em dash or a 'is/are' definition; a question line ending in '?' with its answer on the next line; a short lab",
-    "inputs": [
-      {
-        "id": "notes",
-        "kind": "text",
-        "label": "Paste your notes",
-        "placeholder": "Mitosis: division that makes two identical cells",
-        "multiline": true
-      },
-      {
-        "id": "pdf",
-        "kind": "file",
-        "label": "Text PDF",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Your deck",
-      "description": "The extracted cards as a flip-card deck: front, editable back, deck count, keyboard marks (Space flips, M mastered, A practice again), a missed-only review switch, saved progress in this browser, and"
-    },
-    "acceptance": [
-      {
-        "id": "paste-definitions",
-        "given": {
-          "notes": "Mitosis: a division that makes two identical cells\nMeiosis: a division that makes gametes with half the number of chromosomes"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Mitosis"
-          },
-          {
-            "kind": "contains",
-            "value": "a division that makes two identical cells"
-          },
-          {
-            "kind": "contains",
-            "value": "Meiosis"
-          }
-        ]
-      },
-      {
-        "id": "question-and-is-lines",
-        "given": {
-          "notes": "When does crossing over happen? During prophase I of meiosis\nOsmosis is the movement of water across a membrane"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "When does crossing over happen?"
-          },
-          {
-            "kind": "contains",
-            "value": "During prophase I of meiosis"
-          },
-          {
-            "kind": "contains",
-            "value": "Osmosis"
-          }
-        ]
-      },
-      {
-        "id": "text-pdf-upload",
-        "given": {},
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "INV-2026-001"
-          }
+    {
+      "id": "contact-message",
+      "title": "Send the owner a message from the contact page",
+      "summary": "Checks the visitor's name, reply email and message, tidies the text and hands it to the site's contact endpoint; the status line reports whether the message was sent.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
         ],
-        "files": {
-          "pdf": {
-            "name": "lecture-notes.pdf",
-            "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQK"
-          }
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "What you type is sent once to the site's contact endpoint and is not stored in this browser's deck storage.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "reference",
+          "kind": "text",
+          "label": "Your order or the input you are writing about"
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "What happened",
+          "required": true
         }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Message sent"
+        }
+      ],
+      "states": {
+        "idle": "Tell us which deck or charge the message is about and what went wrong.",
+        "working": "Sending your message. Hold on a moment.",
+        "success": "Message sent. The reply comes to the email you gave.",
+        "error": "The message could not be sent. Check the email address and try again.",
+        "empty": "Add a name, a reply email and a short description so we can look into it."
       },
-      {
-        "id": "prose-with-no-definitions",
-        "given": {
-          "notes": "This chapter walks through the long history of the region, the shifting trade routes and the droughts that pushed families to move, without ever naming a term to remember or asking a question."
+      "validation": [
+        {
+          "id": "email-shape",
+          "rule": "The email field holds one address with an @ and a domain.",
+          "message": "Write one email address we can reply to, like name@example.com."
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "No cards found"
-          }
-        ],
-        "expectedState": "error"
+        {
+          "id": "message-required",
+          "rule": "The message field has at least 20 characters after trimming.",
+          "message": "Add a sentence or two about what happened."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 8000,
+        "notes": "Plain text only; one message per submission."
       },
-      {
-        "id": "unsupported-file",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Unsupported file"
-          }
-        ],
-        "files": {
-          "pdf": {
-            "name": "week-4-slides.pptx",
-            "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "base64": "UEsDBAoAAAAAAA=="
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "flashcard-generator",
+      "title": "Flashcard generator from notes or a text PDF",
+      "jtbd": "Read the pasted notes or the uploaded text PDF in the browser, pull out front/back cards by rules (a label followed by a colon, an em dash or a 'is/are' definition; a question line ending in '?' with its answer on the next line; a short lab",
+      "inputs": [
+        {
+          "id": "notes",
+          "kind": "text",
+          "label": "Paste your notes",
+          "placeholder": "Mitosis: division that makes two identical cells",
+          "multiline": true
+        },
+        {
+          "id": "pdf",
+          "kind": "file",
+          "label": "Text PDF",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Your deck",
+        "description": "The extracted cards as a flip-card deck: front, editable back, deck count, keyboard marks (Space flips, M mastered, A practice again), a missed-only review switch, saved progress in this browser, and"
+      },
+      "acceptance": [
+        {
+          "id": "paste-definitions",
+          "given": {
+            "notes": "Mitosis: a division that makes two identical cells\nMeiosis: a division that makes gametes with half the number of chromosomes"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Mitosis"
+            },
+            {
+              "kind": "contains",
+              "value": "a division that makes two identical cells"
+            },
+            {
+              "kind": "contains",
+              "value": "Meiosis"
+            }
+          ]
+        },
+        {
+          "id": "question-and-is-lines",
+          "given": {
+            "notes": "When does crossing over happen? During prophase I of meiosis\nOsmosis is the movement of water across a membrane"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "When does crossing over happen?"
+            },
+            {
+              "kind": "contains",
+              "value": "During prophase I of meiosis"
+            },
+            {
+              "kind": "contains",
+              "value": "Osmosis"
+            }
+          ]
+        },
+        {
+          "id": "text-pdf-upload",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "INV-2026-001"
+            }
+          ],
+          "files": {
+            "pdf": {
+              "name": "lecture-notes.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQK"
+            }
           }
         },
-        "expectedState": "error"
-      }
+        {
+          "id": "prose-with-no-definitions",
+          "given": {
+            "notes": "This chapter walks through the long history of the region, the shifting trade routes and the droughts that pushed families to move, without ever naming a term to remember or asking a question."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "No cards found"
+            }
+          ],
+          "expectedState": "error"
+        },
+        {
+          "id": "unsupported-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Unsupported file"
+            }
+          ],
+          "files": {
+            "pdf": {
+              "name": "week-4-slides.pptx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "base64": "UEsDBAoAAAAAAA=="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The pasted notes and the PDF are read in the browser and never uploaded; the deck, the marks and the review position stay in this browser's storage."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform",
+      "text-transform"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The pasted notes and the PDF are read in the browser and never uploaded; the deck, the marks and the review position stay in this browser's storage."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform","text-transform"],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "2c85d297bd86d4c6dee7df9094d7075923d737270933c9f160917ebf8480ce79",
   "assetPlan": [
-  {
-    "path": "/images/study-desk-notes.jpg",
-    "subject": "A student's hands marking a printed handout beside an open laptop and a phone on a desk at night",
-    "purpose": "",
-    "alt": "A student's hands holding a pen over a printed handout on a desk at night, with an open laptop and a phone beside it",
-    "source": "https://images.pexels.com/photos/9052125/pexels-photo-9052125.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-sitting-at-the-table-9052125/",
-    "license": "pexels-license",
-    "attribution": "SHVETS production via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "study-loop",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": "",
-    "caption": "Revision happens at the desk where the notes are already open, which is why the deck and its marks stay in this browser."
-  },
-  {
-    "path": "/images/entities/example-card-1.svg",
-    "subject": "Mitosis",
-    "purpose": "",
-    "alt": "Mitosis",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-card-1",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-card-2.svg",
-    "subject": "Meiosis",
-    "purpose": "",
-    "alt": "Meiosis",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-card-2",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-card-3.svg",
-    "subject": "When does crossing over happen?",
-    "purpose": "",
-    "alt": "When does crossing over happen?",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-card-3",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-free.svg",
-    "subject": "Free",
-    "purpose": "",
-    "alt": "Free",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-pro.svg",
-    "subject": "Pro",
-    "purpose": "",
-    "alt": "Pro",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-pro",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-studio.svg",
-    "subject": "Studio",
-    "purpose": "",
-    "alt": "Studio",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-studio",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pages-per-document.svg",
-    "subject": "Pages per document",
-    "purpose": "",
-    "alt": "Pages per document",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Pages per document",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/characters-per-deck.svg",
-    "subject": "Characters per deck",
-    "purpose": "",
-    "alt": "Characters per deck",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Characters per deck",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/documents-per-deck.svg",
-    "subject": "Documents per deck",
-    "purpose": "",
-    "alt": "Documents per deck",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Documents per deck",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/saved-decks.svg",
-    "subject": "Saved decks",
-    "purpose": "",
-    "alt": "Saved decks",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Saved decks",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/merged-multi-document-decks.svg",
-    "subject": "Merged multi-document decks",
-    "purpose": "",
-    "alt": "Merged multi-document decks",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Merged multi-document decks",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/custom-card-templates.svg",
-    "subject": "Custom card templates",
-    "purpose": "",
-    "alt": "Custom card templates",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Custom card templates",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/anki-importable-tsv-export.svg",
-    "subject": "Anki-importable TSV export",
-    "purpose": "",
-    "alt": "Anki-importable TSV export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Anki-importable TSV export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/basic-csv-export.svg",
-    "subject": "Basic CSV export",
-    "purpose": "",
-    "alt": "Basic CSV export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Basic CSV export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/session-cookie.svg",
-    "subject": "Session cookie",
-    "purpose": "",
-    "alt": "Session cookie",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Session cookie",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/browser-deck-storage.svg",
-    "subject": "Browser deck storage",
-    "purpose": "",
-    "alt": "Browser deck storage",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Browser deck storage",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/consent-record.svg",
-    "subject": "Consent record",
-    "purpose": "",
-    "alt": "Consent record",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Consent record",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/study-desk-notes.jpg",
+      "subject": "A student's hands marking a printed handout beside an open laptop and a phone on a desk at night",
+      "purpose": "",
+      "alt": "A student's hands holding a pen over a printed handout on a desk at night, with an open laptop and a phone beside it",
+      "source": "https://images.pexels.com/photos/9052125/pexels-photo-9052125.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-sitting-at-the-table-9052125/",
+      "license": "pexels-license",
+      "attribution": "SHVETS production via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "study-loop",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "Revision happens at the desk where the notes are already open, which is why the deck and its marks stay in this browser."
+    },
+    {
+      "path": "/images/entities/example-card-1.svg",
+      "subject": "Mitosis",
+      "purpose": "",
+      "alt": "Mitosis",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-card-1",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-card-2.svg",
+      "subject": "Meiosis",
+      "purpose": "",
+      "alt": "Meiosis",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-card-2",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-card-3.svg",
+      "subject": "When does crossing over happen?",
+      "purpose": "",
+      "alt": "When does crossing over happen?",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-card-3",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-studio.svg",
+      "subject": "Studio",
+      "purpose": "",
+      "alt": "Studio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-studio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pages-per-document.svg",
+      "subject": "Pages per document",
+      "purpose": "",
+      "alt": "Pages per document",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pages per document",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/characters-per-deck.svg",
+      "subject": "Characters per deck",
+      "purpose": "",
+      "alt": "Characters per deck",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Characters per deck",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/documents-per-deck.svg",
+      "subject": "Documents per deck",
+      "purpose": "",
+      "alt": "Documents per deck",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Documents per deck",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-decks.svg",
+      "subject": "Saved decks",
+      "purpose": "",
+      "alt": "Saved decks",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Saved decks",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/merged-multi-document-decks.svg",
+      "subject": "Merged multi-document decks",
+      "purpose": "",
+      "alt": "Merged multi-document decks",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Merged multi-document decks",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/custom-card-templates.svg",
+      "subject": "Custom card templates",
+      "purpose": "",
+      "alt": "Custom card templates",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Custom card templates",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/anki-importable-tsv-export.svg",
+      "subject": "Anki-importable TSV export",
+      "purpose": "",
+      "alt": "Anki-importable TSV export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Anki-importable TSV export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/basic-csv-export.svg",
+      "subject": "Basic CSV export",
+      "purpose": "",
+      "alt": "Basic CSV export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Basic CSV export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/session-cookie.svg",
+      "subject": "Session cookie",
+      "purpose": "",
+      "alt": "Session cookie",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Session cookie",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/browser-deck-storage.svg",
+      "subject": "Browser deck storage",
+      "purpose": "",
+      "alt": "Browser deck storage",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Browser deck storage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/consent-record.svg",
+      "subject": "Consent record",
+      "purpose": "",
+      "alt": "Consent record",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Consent record",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F4F1F0;--surface:#FFFFFF;--surface-alt:#EAE2E2;--text:#14161C;--text-soft:#4A4E58;--accent:#A5132B;--accent-deep:#8A0F24;--accent-press:#6E0B1C;--on-accent:#FFFFFF;--secondary:#0F5C46;--line:#D9C9CB;--field-edge:#8C5459;--radius:14px;--radius-sm:9px;--rule:3px;--font-display:\"Wix Madefor Display\",\"Spline Sans\",system-ui,-apple-system,\"Segoe UI\",sans-serif;--font-body:\"Golos Text\",\"Inter\",system-ui,-apple-system,\"Segoe UI\",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--flip:270ms}\nhtml{background:var(--background);color:var(--text);-webkit-text-size-adjust:100%}\nbody{font-family:var(--font-body);font-size:1.0625rem;line-height:1.62;color:var(--text);background:var(--background)}\nh1,h2,h3,h4,.ss-brand__name{font-family:var(--font-display);letter-spacing:-0.015em;text-wrap:balance}\nh1{letter-spacing:-0.025em}\np,li{text-wrap:pretty}\n::selection{background:var(--accent);color:var(--on-accent)}\na{color:var(--accent);text-underline-offset:3px}\na:hover{color:var(--accent-deep)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}\n.ss-hero :focus-visible,.ss-closing :focus-visible,.fc-night :focus-visible{outline-color:#FFFFFF;box-shadow:0 0 0 5px rgba(20,22,28,.6)}\n.ss-primary[aria-disabled=\"true\"],.ss-primary[aria-disabled=\"true\"]:hover{background:#C0808B;border-color:#C0808B;color:#FFFFFF;cursor:not-allowed}\n.fc-quiet{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-underline-offset:4px}\n.fc-quiet:hover{color:var(--accent-deep);text-decoration-thickness:2px}\n.fc-card{background:var(--surface);border:2px solid var(--surface-alt);border-top:var(--rule) solid var(--accent);border-radius:12px;padding:20px;position:relative;overflow:hidden}\n.fc-card::after{content:\"\";position:absolute;top:0;right:0;width:0;height:0;border-left:22px solid transparent;border-top:22px solid var(--surface-alt)}\n.fc-card-back{border-top-color:var(--text)}\n.fc-key{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 10px;border:2px solid var(--text);border-radius:6px;font-family:var(--font-body);font-size:.8125rem;font-weight:600;font-variant-numeric:tabular-nums;background:var(--surface)}\n.fc-mark-mastered{border-color:var(--secondary);color:var(--secondary)}\n.fc-mark-again{border-color:var(--accent);border-width:3px;color:var(--accent)}\n.fc-status{margin:22px -24px -24px;padding:12px 24px;background:var(--surface-alt);color:var(--text-soft);font-size:.875rem;border-bottom-left-radius:12px;border-bottom-right-radius:12px}\n@keyframes fc-flip{from{transform:rotateY(-180deg)}to{transform:rotateY(0)}}\n@keyframes fc-drop{from{opacity:0;transform:translateY(8px) rotate(-1.2deg)}to{opacity:1;transform:none}}\n@keyframes fc-fade{from{opacity:0}to{opacity:1}}\n.fc-flip{animation:fc-flip var(--flip) var(--ease) both;transform-style:preserve-3d}\n.fc-deck[data-state=\"success\"] .fc-card{animation:fc-drop 240ms var(--ease) both;animation-delay:calc(var(--i,0) * 30ms)}\n.fc-status{animation:fc-fade 120ms var(--ease) both}\ntable{border-collapse:collapse;font-variant-numeric:tabular-nums}\nthead th{border-bottom:2px solid var(--text)}\ntbody tr:nth-child(even){background:var(--surface-alt)}\n@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "flashcard-generator"
+    "executableCapabilityIds": [
+      "contact-message",
+      "flashcard-generator"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;700&display=swap"],
   "ogImage": "/images/study-desk-notes.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Flashcard Generator",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Flashcard Generator",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Flashcard Generator is an independent site run by its owner. Decks are study aids built in your browser; your notes and PDFs are not uploaded.",
+  "analyticsTags": {
+    "ga4": "G-MSCTH5KVFK",
+    "clarity": "101f753vglb",
+    "gtm": "GTM-PCMGXFTW",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "flashcardgenerator.online"
+    }
   }
-],
-  "footerNote": "Flashcard Generator is an independent site run by its owner. Decks are study aids built in your browser; your notes and PDFs are not uploaded."
 }

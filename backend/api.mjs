@@ -231,8 +231,8 @@ function paymentEnv(env) {
     ? env.PAYMENT_SECRET_KEY || ''
     : env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY || '';
   const webhookSecret = production
-    ? env.PAYMENT_WEBHOOK_SECRET || env.PAYMENT_SECRET_KEY && env.PAYMENT_WEBHOOK_SIGNING_SECRET || ''
-    : env.PAYMENT_TEST_WEBHOOK_SECRET || env.PAYMENT_WEBHOOK_SECRET || '';
+    ? env.STRIPE_WEBHOOK_SECRET || env.PAYMENT_WEBHOOK_SECRET || ''
+    : env.PAYMENT_TEST_WEBHOOK_SECRET || env.PAYMENT_TEST_STRIPE_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || env.PAYMENT_WEBHOOK_SECRET || '';
   return { production, mode, key, webhookSecret, project: env.SHIPSITE_PROJECT_ID || '' };
 }
 
@@ -818,11 +818,13 @@ async function verifyStripeSignature(secret, header, payload) {
 async function handleWebhook(request, env) {
   if (request.method !== 'POST') return badRequest('method_not_allowed', 405);
   const pay = paymentEnv(env);
-  if (!pay.key) return json({ ok: false, error: 'payments_not_configured' }, 503);
   const raw = await request.text();
   const signature = request.headers.get('stripe-signature') || '';
   const secret = pay.webhookSecret;
-  if (!secret) return json({ ok: false, error: 'webhook_misconfigured' }, 503);
+  // Verify the signature on the original request before reading the event,
+  // touching storage or acknowledging anything. With no signing secret the
+  // delivery cannot be verified, so it is refused the same way.
+  if (!secret) return json({ ok: false, error: 'invalid_signature' }, 400);
   const valid = await verifyStripeSignature(secret, signature, raw);
   if (!valid) return json({ ok: false, error: 'invalid_signature' }, 400);
   let event;
@@ -831,8 +833,14 @@ async function handleWebhook(request, env) {
   } catch {
     return badRequest('invalid_json');
   }
-  const result = await fulfillStripeEvent(event, env);
-  return json({ ok: true, received: true, id: event?.id || null, ...result });
+  if (!event || typeof event !== 'object' || Array.isArray(event)) return badRequest('invalid_event');
+  if (!pay.key) return json({ ok: false, error: 'payments_not_configured' }, 503);
+  try {
+    const result = await fulfillStripeEvent(event, env);
+    return json({ ok: true, received: true, id: event?.id || null, ...result });
+  } catch {
+    return json({ ok: false, error: 'fulfillment_failed' }, 503);
+  }
 }
 
 async function handlePortal(request, env, url) {
