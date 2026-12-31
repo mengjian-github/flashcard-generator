@@ -34,15 +34,11 @@
     {
       "id": "how-it-works",
       "title": "How the cards get made",
-      "body": "Generation is rule-based, so you can see exactly where each card came from. It looks for the definition patterns your notes already use instead of inventing facts, and the same text always produces the same deck.",
+      "body": "Generation is rule-based, so you can see exactly where each card came from. It looks for the definition patterns your notes already use instead of inventing facts, and the same text always produces the same deck. The [questions below](#faq) cover the rest.",
       "items": [
         {
           "title": "What gets extracted",
           "body": "Term and definition pairs from colon lines and 'X is' phrasing; question and answer pairs from question-shaped lines; headings become card fronts when a short line is followed by a definition."
-        },
-        {
-          "title": "What does not",
-          "body": "Paragraphs of narrative prose, tables, diagrams and maths notation are skipped rather than guessed at. If a page has none of the patterns above, the deck comes back empty with a reason and a suggested fix."
         },
         {
           "title": "Why rules and not a language model",
@@ -51,126 +47,32 @@
         {
           "title": "Same input, same deck",
           "body": "Paste the same notes twice into the flashcard generator and you get the same cards in the same order, which makes a deck easy to re-generate after you fix a typo in the source."
-        },
-        {
-          "title": "Why the headings matter so much",
-          "body": "A short line that ends without a full stop and is followed by an explained line is treated as a card front. That is why a lecture handout with its own bold section names gives the flashcard generator far denser decks than a plain essay."
-        },
-        {
-          "title": "What the extractor refuses to do",
-          "body": "It will not summarise a paragraph into one card, merge two unrelated lines to make a pair, or guess an answer that is not written down. A flashcard generator card back that is not in the source is never produced."
-        },
-        {
-          "title": "Where the card front comes from",
-          "body": "The front is always the term, heading or question line as it was written in your notes; the back is the line that explains it. Nothing is reworded, so the card matches the page you will read again in class."
-        },
-        {
-          "title": "Long lines and short lines",
-          "body": "A definition that runs past two lines is trimmed at the first full stop, so the back stays scannable on a phone. Longer explanations are best split into two cards by hand after the run."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Try the sample first if you want to see the output",
-          "body": "A sample handout is one click from the tool, and it produces a small deck you can flip right away. It never replaces your own input: the sample only fills the preview, and your material replaces it the moment you paste or upload."
-        },
-        {
-          "title": "What to check on the generated deck",
-          "body": "Open each card front and back and ask two questions: is the front one fact, and does the back answer it completely? A card that fails either test is a candidate for an edit or a delete before you save."
-        },
-        {
-          "title": "Keep the deck small enough to finish tonight",
-          "body": "A forty-card deck that you can review twice is worth more than a two-hundred-card one you abandon. If the extractor returns more cards than that, delete the low-value ones and keep the definition-dense pages."
-        },
-        {
-          "title": "Reorder the deck to match the lecture",
-          "body": "Draw the cards back into the order your lecturer spoke them and the sequence becomes a recap of the hour. Keep that order when you export so the CSV reads the way the class ran."
-        },
-        {
-          "title": "Check one card before you trust the deck",
-          "body": "Open the first five cards after the first run. If their backs read like sentences from your notes rather than invented summaries, the rest of the deck is behaving the same way."
         }
       ]
     },
     {
       "id": "file-limits",
       "title": "What fits in one run",
-      "body": "Limits are shown before you start, never only after an error, and every file that does not fit gets a plain reason and a next step.",
+      "body": "Limits are shown before you start, never only after an error, and every file that does not fit gets a plain reason and a next step. [Every plan's limits are on the pricing page](/pricing/).",
       "items": [
-        {
-          "title": "What the counters tell you",
-          "body": "Before you generate, the flashcard generator shows pages read and characters read against the limit for your plan. The same line tells you which limit you are closest to, so you never hit a wall by surprise."
-        },
-        {
-          "title": "A PDF with no text layer",
-          "body": "A scan or a photographed handout is pixels with no text under them, so a flashcard generator has nothing to read. Run it through OCR or type the key lines into the notes box instead."
-        },
-        {
-          "title": "A PDF the browser cannot open",
-          "body": "A file that stops mid-download or was saved in an old format will not parse. Re-download the original from your course page, or copy the pages you need in a PDF reader and paste the text."
-        },
-        {
-          "title": "A file in a format that is not PDF or text",
-          "body": "Word documents, slides and images are not read directly by the flashcard generator. Export the slides to PDF, or copy the text you need and paste it into the notes box."
-        },
         {
           "title": "More than the limit",
           "body": "Over 50 pages or 80,000 characters on the free plan, the run stops before it starts and names the excess. Split the document by chapter, or [compare the plans](/pricing/) for the higher ceilings."
-        },
-        {
-          "title": "Pasting from a PDF you already have open",
-          "body": "You can select the text in a PDF reader, copy it and paste it into the notes box. That works for a 60-page PDF without uploading it, as long as the selected text stays under the per-deck character limit."
-        },
-        {
-          "title": "Behind a school login",
-          "body": "Course materials behind a school or publisher login are still fine to use: copy the text into the notes box or download the PDF you are already entitled to read, and the flashcard generator works on your own copy."
-        },
-        {
-          "title": "Nothing is kept on a server",
-          "body": "The PDF you upload and the text you paste stay on your device for the length of the run, as the [privacy policy](/privacy/) sets out. Closing the tab ends the run; saving the deck is what keeps it."
         }
       ]
     },
     {
       "id": "study-loop",
       "title": "From deck to marked cards",
-      "body": "Studying happens on the same page, right under the deck. Each mark is saved with the deck, so study progress survives a refresh.",
+      "body": "Studying happens on the same page, right under the deck. Each mark is saved with the deck, so study progress survives a refresh. The [questions below](#faq) cover the rest.",
       "items": [
-        {
-          "title": "One pass beats three re-reads",
-          "body": "Flip the whole deck once, mark everything, then run only the missed cards. Repeat until the missed list is empty; that is the whole study session, and it usually takes less time than re-reading the handout."
-        },
-        {
-          "title": "The keyboard is the fastest way through",
-          "body": "Space flips the card, and one key marks Mastered while another sends it to Practice again. After the first deck, the hand stays on the keys and the eyes stay on the card."
-        },
         {
           "title": "Only the missed cards, on repeat",
           "body": "A second pass can show the missed cards alone, so the last ten minutes go to the cards that beat you first instead of the ones you already know. Each pass narrows until the list is empty."
         },
         {
-          "title": "Why marks matter more than the flip",
-          "body": "A flip you do not judge teaches you nothing. Marking Mastered or Practice again is what turns the deck into a list of what you still need, and it is the record that comes back after a refresh."
-        },
-        {
           "title": "Where study progress lives",
           "body": "Every mark, the missed-card set and your place in the deck are written to this browser as you go. Reopen the page on the same device and study progress is exactly where you left it; nothing syncs to another device."
-        },
-        {
-          "title": "Editing while you study",
-          "body": "If the back of a card is still vague on the second pass, change it there rather than skipping. A clearer card answers the same question in one read and stops it returning on the next pass."
-        },
-        {
-          "title": "A session that lasts fifteen minutes",
-          "body": "Run one pass of the whole deck, one pass of missed cards, then stop. Short passes on consecutive evenings give the missed-card list time to shrink before the exam."
-        },
-        {
-          "title": "What a flashcard generator cannot give you",
-          "body": "A flashcard generator cannot tell you which card you will forget. The missed-card list is the closest thing to that signal, and only your own marks can fill it in."
-        },
-        {
-          "title": "Resetting a deck for a second sitting",
-          "body": "When a deck is finished, clear the marks so the next sitting starts clean. The cards stay exactly as you edited them; only the Mastered and Practice again record is wiped."
         }
       ]
     },
@@ -180,46 +82,8 @@
       "body": "Here is the same material before and after, so you can judge what the output looks like before you upload anything of your own.",
       "items": [
         {
-          "title": "Why the question card came back thin",
-          "body": "The extractor takes the text after the question mark on the same line. When the answer sits on the next line, the card front is right but the back needs you to paste the answer in. One edit fixes it."
-        },
-        {
-          "title": "Reading the output columns",
-          "body": "The left column is what the card shows first, the right column is what appears after the flip. The pipe above stands for that split; the CSV export writes the same two columns as separate fields."
-        },
-        {
-          "title": "Common rewrite worth doing",
-          "body": "If a definition starts with 'a' or 'the', drop the article so the back reads as a phrase. Cards are shorter to scan and the flip is quicker to judge, which is what makes marking accurate."
-        },
-        {
-          "title": "When the example does not match your material",
-          "body": "A humanities handout with few colon lines will yield fewer cards per page than this biology extract. That is the rule set working, not a failure: head the density to the glossary or the summary page."
-        },
-        {
           "title": "The verification that matters",
           "body": "Before you trust the deck, flip ten random cards and check each back against the source sentence. A card you cannot trace back to your notes is one to edit or delete."
-        },
-        {
-          "title": "The same run for another subject",
-          "body": "A chemistry handout with 'Oxidation: loss of electrons' style lines behaves the same way: one term per line becomes one card, and a paragraph of experiment description is left alone."
-        },
-        {
-          "title": "What makes a page worth pasting",
-          "body": "Pages with a glossary, a formula list or numbered definitions produce the most cards per page. A flashcard generator can only work with structure that is already there in your text."
-        }
-      ],
-      "steps": [
-        {
-          "title": "What the same extractor does on a narrative chapter",
-          "body": "On a two-page chapter written as continuous prose, the same notes method returns one or two cards at most, because there are no colon lines or question lines to read."
-        },
-        {
-          "title": "When the tool returns zero cards",
-          "body": "If the page you pasted is continuous prose with no colon lines, no 'is' definitions and no question lines, the flashcard generator finds nothing. The fix is to paste the glossary or the summary page rather than the narrative chapters."
-        },
-        {
-          "title": "When a card splits in the middle of a sentence",
-          "body": "This happens when a colon appears inside a sentence, as in a time or a ratio. Delete the card, then add the term and definition back in the card editor as one line each; the corrected card survives a refresh with the rest of the deck."
         }
       ],
       "table": {
@@ -266,74 +130,13 @@
     {
       "id": "pro",
       "title": "What the paid plans add",
-      "body": "Free covers a single handout end to end, including export. The paid plans are for a whole unit or a whole semester of material.",
+      "body": "Free covers a single handout end to end, including export. The paid plans are for a whole unit or a whole semester of material. [Compare every plan and limit on the pricing page](/pricing/).",
       "items": [
         {
           "title": "Free stays free",
           "body": "The free plan keeps the whole loop — generate, edit, keyboard review, missed cards only, saved progress and CSV export — with no sign-up and no card limits on the cover; the flashcard generator stays the same page at every tier."
-        },
-        {
-          "title": "Merge PDFs into one deck",
-          "body": "On a paid plan you add a second, third or fifth document into the same deck instead of making one deck per file, so a unit split across handouts becomes one set of cards with one review pass."
-        },
-        {
-          "title": "Take the deck into Anki",
-          "body": "The Pro flashcard generator export is an Anki-ready TSV with the front and back fields separated as Anki expects, so the deck lands in your Anki collection without retyping. The free CSV stays available beside it."
         }
-      ],
-      "table": {
-        "caption": "Plan limits at a glance (prices as listed on the Plans page)",
-        "columns": [
-          "Plan",
-          "Price",
-          "Pages per document",
-          "Characters per deck",
-          "Documents per deck",
-          "Saved decks"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "$0",
-              "50",
-              "80,000",
-              "1",
-              "3"
-            ],
-            "recordKey": "plan-free",
-            "observedAt": "2026-12-30",
-            "sourceUrl": "https://flashcardgenerator.online/pricing/"
-          },
-          {
-            "cells": [
-              "Pro",
-              "$7.99/mo · $79.90/yr",
-              "200",
-              "250,000",
-              "5",
-              "50"
-            ],
-            "recordKey": "plan-pro",
-            "observedAt": "2026-12-30",
-            "sourceUrl": "https://flashcardgenerator.online/pricing/"
-          },
-          {
-            "cells": [
-              "Studio",
-              "$14.99/mo · $149.90/yr",
-              "500",
-              "600,000",
-              "15",
-              "200"
-            ],
-            "recordKey": "plan-studio",
-            "observedAt": "2026-12-30",
-            "sourceUrl": "https://flashcardgenerator.online/pricing/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-30"
-      }
+      ]
     },
     {
       "id": "faq",

@@ -32,7 +32,6 @@ const TIERS: Tier[] = [
     yearly: "$0",
     yearlyNote: "No sign-up and no payment",
     features: [
-      "Text PDF or pasted notes to a deck",
       "Edit, study and re-drill missed cards",
       "Basic CSV export",
       "One short document, short notes",

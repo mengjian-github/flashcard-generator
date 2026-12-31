@@ -245,6 +245,10 @@ body {
   border-color: #c0808b;
   color: #ffffff;
   cursor: not-allowed;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 .fc-secondary {
   display: inline-flex;
@@ -282,8 +286,17 @@ body {
   text-underline-offset: 4px;
   cursor: pointer;
 }
+.fc-sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--surface-alt);
+}
 .fc-sample-credit {
-  margin: 6px 0 0;
+  margin: 0;
   font-size: 13px;
   line-height: 1.45;
   color: var(--ink-soft);

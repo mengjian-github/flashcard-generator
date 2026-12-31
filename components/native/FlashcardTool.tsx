@@ -165,6 +165,7 @@ export default function FlashcardTool({
   const [missedOnly, setMissedOnly] = useState(false);
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [editing, setEditing] = useState<Record<string, boolean>>({});
+  const [moreOpen, setMoreOpen] = useState(false);
   const notesRef = useRef<HTMLTextAreaElement | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const resultRef = useRef<HTMLDivElement | null>(null);
@@ -387,7 +388,7 @@ export default function FlashcardTool({
     setState("success");
     setStatus(formatMessage(t.deckCount, { n: parsed.length }));
     requestAnimationFrame(() => {
-      resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      resultRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
     });
   }
 
@@ -402,6 +403,7 @@ export default function FlashcardTool({
     setStatus("");
     setLimit(null);
     setExportOffer(false);
+    setMoreOpen(false);
     setState("idle");
     setProgress(null);
     try {
@@ -513,6 +515,8 @@ export default function FlashcardTool({
         >
           {busy ? t.working : ready ? t.start : t.startNotReady}
         </button>
+      </div>
+      <div className="fc-sample-row">
         <button
           type="button"
           className="fc-quiet"
@@ -522,10 +526,10 @@ export default function FlashcardTool({
         >
           {t.sampleButton}
         </button>
+        <p className="fc-sample-credit" data-shipsite-example-credit data-shipsite-sample>
+          {t.sampleCredit}
+        </p>
       </div>
-      <p className="fc-sample-credit" data-shipsite-example-credit data-shipsite-sample>
-        {t.sampleCredit}
-      </p>
 
       {limit && (
         <LimitCard
@@ -650,8 +654,9 @@ export default function FlashcardTool({
               );
             })}
           </div>
-          <details className="fc-more" onClick={(e) => e.stopPropagation()}>
+          <details className="fc-more" onClick={(e) => e.stopPropagation()} onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
             <summary className="fc-more-summary">More options</summary>
+          {moreOpen && (
           <div className="fc-deck-tools">
             <label className="fc-field-label" htmlFor="fc-deck-name">
               {t.deckName}
@@ -714,6 +719,7 @@ export default function FlashcardTool({
               {t.resetDeck}
             </button>
           </div>
+          )}
           </details>
         </div>
           <p className="fc-price-note" style={{ marginTop: 10 }}>
