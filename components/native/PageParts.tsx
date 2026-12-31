@@ -72,7 +72,7 @@ export function TableBlock({ table }: { table: unknown }) {
   const rows = (Array.isArray(t.rows) ? t.rows : Array.isArray(t.items) ? t.items : []) as unknown[];
   if (!headers.length && !rows.length) return null;
   return (
-    <div className="ss-scroll fc-tablewrap">
+    <div className="ss-scroll fc-tablewrap" tabIndex={0}>
       <table className="fc-table">
         {headers.length > 0 && (
           <thead>
@@ -100,13 +100,12 @@ export function TableBlock({ table }: { table: unknown }) {
   );
 }
 
-/** One approved section, styled for its role; order comes from the array. */
-export function SectionCard({ section, index }: { section: AnySection; index: number }) {
-  const id = String(section.id ?? `s${index}`);
+/** The inside of one approved section: title, prose, steps, items, table. */
+export function SectionInner({ section }: { section: AnySection }) {
   const items = Array.isArray(section.items) ? section.items : [];
   const steps = Array.isArray(section.steps) ? section.steps : [];
   return (
-    <section id={id} className="fc-section" data-section={id}>
+    <>
       {section.title && <h2 className="fc-h2">{inline(String(section.title))}</h2>}
       {paragraphs(section.body)}
       {steps.length > 0 && (
@@ -127,23 +126,46 @@ export function SectionCard({ section, index }: { section: AnySection; index: nu
         </ul>
       )}
       {section.table ? <TableBlock table={section.table} /> : null}
+    </>
+  );
+}
+
+/** One approved section, styled for its role; order comes from the array. */
+export function SectionCard({
+  section,
+  index,
+  children,
+}: {
+  section: AnySection;
+  index: number;
+  children?: ReactNode;
+}) {
+  const id = String(section.id ?? `s${index}`);
+  return (
+    <section id={id} className="fc-section" data-section={id}>
+      <SectionInner section={section} />
+      {children}
     </section>
   );
 }
 
-export function FaqList({ faq }: { faq: AnyFaq[] }) {
+export function FaqList({ faq, bare }: { faq: AnyFaq[]; bare?: boolean }) {
   if (!faq.length) return null;
+  const list = (
+    <div className="fc-faq-list">
+      {faq.map((f, i) => (
+        <details key={i} className="fc-faq-item">
+          <summary>{inline(String(f.question ?? f.q ?? ""))}</summary>
+          <div className="fc-faq-answer">{paragraphs(String(f.answer ?? f.a ?? ""))}</div>
+        </details>
+      ))}
+    </div>
+  );
+  if (bare) return list;
   return (
     <section id="faq" className="fc-section fc-faq">
       <h2 className="fc-h2">Questions</h2>
-      <div className="fc-faq-list">
-        {faq.map((f, i) => (
-          <details key={i} className="fc-faq-item">
-            <summary>{inline(String(f.question ?? f.q ?? ""))}</summary>
-            <div className="fc-faq-answer">{paragraphs(String(f.answer ?? f.a ?? ""))}</div>
-          </details>
-        ))}
-      </div>
+      {list}
     </section>
   );
 }

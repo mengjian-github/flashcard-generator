@@ -311,7 +311,6 @@ body {
   border-radius: var(--radius);
   padding: 24px;
   margin-bottom: -34px;
-  box-shadow: 0 18px 40px -28px rgba(20, 22, 28, 0.6);
 }
 .fc-wb-grid {
   display: grid;
@@ -573,6 +572,106 @@ body {
 }
 
 /* ---- Home sections ----------------------------------------------------- */
+/* ---- Page titles, hero stage and running text ------------------------- */
+.fc-hero-stage {
+  padding-top: 12px;
+}
+.fc-hero {
+  padding: 8px 0 12px;
+}
+.fc-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.4vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0 0 14px;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+.fc-h1--hero {
+  color: var(--on-accent);
+  text-align: center;
+  margin: 0 auto 22px;
+  max-width: 26ch;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1.12;
+}
+.fc-lede {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  max-width: 64ch;
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+.fc-lede--body {
+  margin: 34px 0 8px;
+  max-width: 72ch;
+  color: var(--text);
+}
+.fc-doc-head {
+  padding-top: 52px;
+  padding-bottom: 6px;
+}
+.fc-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 32px;
+  margin-top: 48px;
+  padding-bottom: 26px;
+}
+.fc-link-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fc-link-quiet:hover {
+  color: #fbe9ec;
+}
+.fc-body {
+  padding-bottom: 44px;
+}
+.fc-back-top {
+  margin: 32px 0 0;
+}
+.fc-back-top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.fc-section a,
+.fc-lede a,
+.fc-faq-answer a,
+.fc-table a,
+.fc-plan-list a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fc-section a:hover,
+.fc-lede a:hover,
+.fc-faq-answer a:hover,
+.fc-table a:hover {
+  color: var(--accent-deep);
+}
+@media (max-width: 640px) {
+  .fc-hero-ctas {
+    margin-top: 44px;
+    padding-bottom: 20px;
+    gap: 2px 20px;
+  }
+  .fc-doc-head {
+    padding-top: 32px;
+  }
+}
 .fc-main-pad {
   padding-top: 64px;
   padding-bottom: 40px;

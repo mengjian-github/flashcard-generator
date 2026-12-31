@@ -338,7 +338,6 @@ export default function FlashcardTool({
   return (
     <section
       className="fc-workbench"
-      id="tool"
       data-capability="flashcard-generator"
       data-operation="text-transform"
       data-state={state}

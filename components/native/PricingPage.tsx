@@ -118,43 +118,56 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
 
         <div className="fc-plans">
           {TIERS.map((tier) => {
-            const isFree = tier.id === "free";
-            const price = billing === "monthly" ? tier.monthly : tier.yearly;
-            const period = billing === "monthly" ? "/mo" : "/yr";
-            const productId = billing === "monthly" ? tier.monthlyId : tier.yearlyId;
-            return (
-              <div
-                key={tier.id}
-                className={`fc-plan${tier.recommended ? " fc-plan--rec" : ""}`}
-                data-plan={tier.id}
-              >
-                <div className="fc-plan-top">
-                  <h2 className="fc-plan-name">{tier.name}</h2>
-                  {tier.recommended ? <span className="fc-plan-badge">{t.recommended}</span> : null}
-                </div>
-                <p className="fc-plan-price">
-                  <span className="fc-plan-amount">{price}</span>
-                  <span className="fc-plan-period">
-                    {isFree ? "" : period}
-                  </span>
-                </p>
-                <p className="fc-plan-terms">
-                  {billing === "monthly"
-                    ? isFree
-                      ? "Free forever"
-                      : `Billed ${price} each month · cancel anytime`
-                    : tier.yearlyNote}
-                </p>
-                <ul className="fc-plan-list">
-                  {tier.features.map((f, i) => (
-                    <li key={i}>{f}</li>
-                  ))}
-                </ul>
-                {isFree ? (
+            if (tier.id === "free") {
+              return (
+                <div key="free" className="fc-plan" data-plan="free">
+                  <div className="fc-plan-top">
+                    <h2 className="fc-plan-name">{tier.name}</h2>
+                  </div>
+                  <p className="fc-plan-price">
+                    <span className="fc-plan-amount">{tier.monthly}</span>
+                  </p>
+                  <p className="fc-plan-terms">Free forever</p>
+                  <ul className="fc-plan-list">
+                    {tier.features.map((f, i) => (
+                      <li key={i}>{f}</li>
+                    ))}
+                  </ul>
                   <a className="fc-btn fc-btn--ghost fc-plan-cta" href="/#tool">
                     Generate a free deck
                   </a>
-                ) : (
+                  <p className="fc-plan-note">{tier.note}</p>
+                </div>
+              );
+            }
+            return (["monthly", "yearly"] as const).map((mode) => {
+              const price = mode === "monthly" ? tier.monthly : tier.yearly;
+              const productId = mode === "monthly" ? tier.monthlyId : tier.yearlyId;
+              const active = billing === mode;
+              return (
+                <div
+                  key={`${tier.id}-${mode}`}
+                  className={`fc-plan${tier.recommended ? " fc-plan--rec" : ""}`}
+                  data-plan={tier.id}
+                  data-billing={mode}
+                  style={active ? undefined : { display: "none" }}
+                >
+                  <div className="fc-plan-top">
+                    <h2 className="fc-plan-name">{tier.name}</h2>
+                    {tier.recommended ? <span className="fc-plan-badge">{t.recommended}</span> : null}
+                  </div>
+                  <p className="fc-plan-price">
+                    <span className="fc-plan-amount">{price}</span>
+                    <span className="fc-plan-period">{mode === "monthly" ? "/mo" : "/yr"}</span>
+                  </p>
+                  <p className="fc-plan-terms">
+                    {mode === "monthly" ? `Billed ${price} each month · cancel anytime` : tier.yearlyNote}
+                  </p>
+                  <ul className="fc-plan-list">
+                    {tier.features.map((f, i) => (
+                      <li key={i}>{f}</li>
+                    ))}
+                  </ul>
                   <a
                     className="fc-btn fc-btn--primary fc-plan-cta"
                     href={`/api/pay/checkout?plan=${productId}`}
@@ -164,12 +177,12 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     data-shipsite-moment="page"
                     data-shipsite-offer={productId}
                   >
-                    {`Get ${tier.name} ${billing === "monthly" ? "monthly" : "yearly"}`}
+                    {`Get ${tier.name} ${mode === "monthly" ? "monthly" : "yearly"}`}
                   </a>
-                )}
-                <p className="fc-plan-note">{tier.note}</p>
-              </div>
-            );
+                  <p className="fc-plan-note">{tier.note}</p>
+                </div>
+              );
+            });
           })}
         </div>
 
@@ -193,14 +206,16 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         ))}
 
         {faqIntro ? (
-          <section className="fc-section fc-price-section" data-section="faq-intro">
-            <h2 className="fc-h2">{faqIntro.title}</h2>
+          <section id="faq" className="fc-section fc-price-section" data-section="faq">
+            <h2 className="fc-h2">{inline(String(faqIntro.title ?? ""))}</h2>
             <p>{inline(String(faqIntro.body ?? ""))}</p>
+            <FaqList faq={faq} bare />
           </section>
-        ) : null}
-        <div className="fc-wrap fc-price-faq">
-          <FaqList faq={faq} />
-        </div>
+        ) : (
+          <div className="fc-wrap fc-price-faq">
+            <FaqList faq={faq} />
+          </div>
+        )}
         <p className="fc-back-top">
           <a href="/#tool">Make a free deck now</a>
         </p>
