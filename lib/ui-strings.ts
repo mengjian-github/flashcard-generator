@@ -13,7 +13,7 @@ const primary = {
   // Home tool
   toolTitle: "Make flashcards from your notes",
   notesLabel: "Paste your notes",
-  notesPlaceholder: "Paste notes or a definition list — one card per line, like\nMitosis: a division that makes identical cells\nWhen does crossing over happen? / During prophase I",
+  notesPlaceholder: "One card per line, like:\nMitosis: a cell division\nCrossing over? During prophase I",
   pdfLabel: "Or choose a text PDF",
   pdfChoose: "Choose a PDF",
   pdfNone: "No file chosen",

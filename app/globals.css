@@ -394,14 +394,22 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 48px;
+  padding: 0 22px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--accent);
-  background: var(--surface);
-  color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.0625rem;
   font-weight: 700;
   cursor: pointer;
+}
+.fc-workbench.is-ready .fc-file-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 1rem;
 }
 .fc-file-btn:hover {
   background: #f7e6e9;
@@ -638,7 +646,7 @@ body {
   color: var(--text);
 }
 .fc-doc-head {
-  padding-top: 52px;
+  padding-top: 36px;
   padding-bottom: 6px;
 }
 .fc-hero-ctas {
@@ -1131,7 +1139,7 @@ body {
 
 /* ---- Pricing ----------------------------------------------------------- */
 .fc-price-head {
-  padding: 40px 0 8px;
+  padding: 36px 0 8px;
 }
 .fc-price-head h1,
 .fc-price-head .fc-lede {
@@ -1274,10 +1282,10 @@ body {
   color: var(--text-soft);
 }
 .fc-price-section {
-  margin-top: 40px;
+  margin-top: 0;
 }
 .fc-price-faq {
-  margin-top: 40px;
+  margin-top: 0;
 }
 .fc-btn--ghost {
   display: inline-flex;
@@ -1323,7 +1331,25 @@ body {
     grid-template-columns: 1fr;
   }
   .fc-price-head {
-    padding-top: 24px;
+    padding-top: 36px;
   }
 }
 
+
+.fc-more {
+  margin-top: 12px;
+}
+.fc-more-summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line, #d8c9cc);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.fc-more-summary::-webkit-details-marker {
+  display: none;
+}

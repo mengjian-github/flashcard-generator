@@ -374,9 +374,21 @@ export default function FlashcardTool({
     setFile(null);
     setFileName("");
     setError("");
-    setState("idle");
-    setStatus("");
-    requestAnimationFrame(() => notesRef.current?.focus());
+    const parsed = parseNotes(t.sampleNotes);
+    if (!parsed.length) {
+      setState("idle");
+      setStatus("");
+      return;
+    }
+    setCards(parsed);
+    setFlipped({});
+    setEditing({});
+    setMissedOnly(false);
+    setState("success");
+    setStatus(formatMessage(t.deckCount, { n: parsed.length }));
+    requestAnimationFrame(() => {
+      resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
   }
 
   function resetAll() {
@@ -425,7 +437,7 @@ export default function FlashcardTool({
 
   return (
     <section
-      className="fc-workbench"
+      className={`fc-workbench${ready && !busy ? " is-ready" : ""}`}
       data-capability="flashcard-generator"
       data-operation="text-transform"
       data-state={state}
@@ -573,17 +585,9 @@ export default function FlashcardTool({
             <p className="fc-deck-count" aria-live="polite">
               {formatMessage(t.deckCount, { n: cards.length })}
             </p>
-            <label className="fc-field-label" htmlFor="fc-deck-name" style={{ position: "absolute", left: "-9999px" }}>
-              {t.deckName}
-            </label>
-            <input
-              id="fc-deck-name"
-              name="deckName"
-              className="fc-deck-name"
-              value={title}
-              placeholder={t.deckName}
-              onChange={(e) => setTitle(e.target.value)}
-            />
+            <button type="button" className="fc-secondary fc-download" onClick={exportCsv}>
+              {t.exportCsv}
+            </button>
           </div>
           <div className="fc-cards">
             {visible.map((c, i) => {
@@ -646,7 +650,20 @@ export default function FlashcardTool({
               );
             })}
           </div>
-          <div className="fc-deck-tools" onClick={(e) => e.stopPropagation()}>
+          <details className="fc-more" onClick={(e) => e.stopPropagation()}>
+            <summary className="fc-more-summary">More options</summary>
+          <div className="fc-deck-tools">
+            <label className="fc-field-label" htmlFor="fc-deck-name">
+              {t.deckName}
+            </label>
+            <input
+              id="fc-deck-name"
+              name="deckName"
+              className="fc-deck-name"
+              value={title}
+              placeholder={t.deckName}
+              onChange={(e) => setTitle(e.target.value)}
+            />
             <button
               type="button"
               className="fc-secondary"
@@ -690,9 +707,6 @@ export default function FlashcardTool({
               />
               {t.missedOnly}
             </label>
-            <button type="button" className="fc-secondary" onClick={exportCsv}>
-              {t.exportCsv}
-            </button>
             <button type="button" className="fc-secondary" onClick={exportTsv}>
               {plan === "pro" || plan === "studio" ? t.exportTsv : t.unlockTsv}
             </button>
@@ -700,6 +714,7 @@ export default function FlashcardTool({
               {t.resetDeck}
             </button>
           </div>
+          </details>
         </div>
           <p className="fc-price-note" style={{ marginTop: 10 }}>
             {t.cardsSavedNote}

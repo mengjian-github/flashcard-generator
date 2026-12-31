@@ -2,7 +2,7 @@
   "title": "Flashcard Generator Pricing: Free, Pro and Studio Plans",
   "description": "Free to generate and study decks in your browser. Pro and Studio add larger decks, merged documents, card templates and Anki-ready TSV export.",
   "h1": "Flashcard Generator Pricing: Free, Pro and Studio Plans",
-  "heroText": "Everything in Flashcard Generator is free to generate and free to study: a text PDF or pasted notes becomes a deck you can edit, drill and export as a basic CSV. Pro and Studio are for students whose material is bigger than one short document: larger page and character limits, more documents per deck, more saved decks, custom card templates and an Anki-ready TSV file. The yearly plans cost less per month than the monthly ones.",
+  "heroText": "Everything in Flashcard Generator is free to generate and free to study: a deck you can edit, drill and export as a basic CSV. Pro and Studio are for students whose material is bigger than one short document: larger page and character limits, more documents per deck, more saved decks, custom card templates and an Anki-ready TSV file. The yearly plans cost less per month than the monthly ones.",
   "ctas": [
     {
       "label": "Generate a free deck",
