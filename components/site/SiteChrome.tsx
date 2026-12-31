@@ -1,45 +1,41 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { AccountArea } from "@/components/AccountArea";
-import SiteEvents from "@/components/SiteEvents";
+import { SiteEvents } from "@/components/SiteEvents";
 
-type LinkRow = { label?: string; title?: string; href?: string };
-type FooterGroup = { title?: string; label?: string; links?: LinkRow[]; items?: LinkRow[] };
-type LooseConfig = {
-  siteName?: string;
-  brandName?: string;
-  name?: string;
-  nav?: LinkRow[];
-  footerGroups?: FooterGroup[];
-  footerNote?: string;
-  brandLogo?: string | null;
-  language?: string;
-};
-
-function loose(config: SiteConfig): LooseConfig {
-  return (config ?? {}) as unknown as LooseConfig;
+function cleanPath(h: string) {
+  return h.length > 1 ? h.replace(/\/+$/, "") : h;
 }
 
-export function SiteHeader({ config, currentPath = "/" }: { config: SiteConfig; currentPath?: string }) {
-  const cfg = loose(config);
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
+  const pathname = usePathname();
+  const here = currentPath || pathname || "/";
   const [open, setOpen] = useState(false);
-  const nav = cfg.nav ?? [];
-  const name = cfg.brandName ?? cfg.siteName ?? cfg.name ?? "Flashcard Generator";
-  const logo = cfg.brandLogo || null;
+  const nav = config.nav ?? [];
+  const name = config.brandName || config.siteName || "Flashcard Generator";
+  const logo = config.brandLogo || null;
 
   const isCurrent = (href?: string) => {
     if (!href) return false;
-    const clean = (h: string) => (h.length > 1 ? h.replace(/\/+$/, "") : h);
-    return clean(href) === clean(currentPath || "/");
+    return cleanPath(href) === cleanPath(here);
   };
 
   return (
     <header className="fc-stage" data-site-header>
       <div className="fc-bar">
         <a className="fc-brand" href="/">
-          {logo ? <img className="fc-brand-logo" src={logo} alt="" width={34} height={34} /> : null}
+          {logo ? (
+            <img className="brand-logo fc-brand-logo" src={logo} alt="" width={34} height={34} />
+          ) : null}
           <span className="fc-brand-name">{name}</span>
         </a>
         <nav className="fc-nav" aria-label="Main">
@@ -50,7 +46,7 @@ export function SiteHeader({ config, currentPath = "/" }: { config: SiteConfig; 
               aria-current={isCurrent(item.href) ? "page" : undefined}
               className="fc-nav-link"
             >
-              {item.label ?? item.title}
+              {item.label}
             </a>
           ))}
         </nav>
@@ -77,7 +73,7 @@ export function SiteHeader({ config, currentPath = "/" }: { config: SiteConfig; 
                 aria-current={isCurrent(item.href) ? "page" : undefined}
                 className="fc-drawer-link"
               >
-                {item.label ?? item.title}
+                {item.label}
               </a>
             ))}
           </nav>
@@ -89,36 +85,34 @@ export function SiteHeader({ config, currentPath = "/" }: { config: SiteConfig; 
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
-  const cfg = loose(config);
-  const groups = cfg.footerGroups ?? [];
-  const name = cfg.brandName ?? cfg.siteName ?? cfg.name ?? "Flashcard Generator";
-  const logo = cfg.brandLogo || null;
+  const groups = config.footerGroups ?? [];
+  const name = config.brandName || config.siteName || "Flashcard Generator";
+  const logo = config.brandLogo || null;
   return (
     <footer className="fc-footer" data-site-footer>
       <div className="fc-wrap fc-footer-inner">
         <div className="fc-footer-brand">
           <a className="fc-brand fc-brand--footer" href="/">
-            {logo ? <img className="fc-brand-logo" src={logo} alt="" width={30} height={30} /> : null}
+            {logo ? (
+              <img className="brand-logo fc-brand-logo" src={logo} alt="" width={30} height={30} />
+            ) : null}
             <span className="fc-brand-name">{name}</span>
           </a>
-          {cfg.footerNote ? <p className="fc-footer-note">{cfg.footerNote}</p> : null}
+          {config.footerNote ? <p className="fc-footer-note">{config.footerNote}</p> : null}
         </div>
         <div className="fc-footer-groups">
-          {groups.map((g, gi) => {
-            const links = g.links ?? g.items ?? [];
-            return (
-              <div key={gi} className="fc-footer-group">
-                <h2 className="fc-footer-title">{g.title ?? g.label}</h2>
-                <ul>
-                  {links.map((l, li) => (
-                    <li key={li}>
-                      <a href={l.href ?? "/"}>{l.label ?? l.title}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+          {groups.map((g, gi) => (
+            <div key={gi} className="fc-footer-group">
+              <h2 className="fc-footer-title">{g.title}</h2>
+              <ul>
+                {(g.links ?? []).map((l, li) => (
+                  <li key={li}>
+                    <a href={l.href ?? "/"}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </footer>
@@ -137,7 +131,9 @@ export function SiteShell({
 }) {
   return (
     <>
-      <a className="ss-skip fc-skip" href="#main">Skip to content</a>
+      <a className="ss-skip fc-skip" href="#main">
+        Skip to content
+      </a>
       <SiteHeader config={config} currentPath={currentPath} />
       <main id="main">{children}</main>
       <SiteFooter config={config} />

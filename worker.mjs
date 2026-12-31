@@ -196,12 +196,69 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { guardCheckout } from "./lib/shipsite-checkout.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+
+function apiJsonError(status, code) {
+  return new Response(JSON.stringify({ ok: false, error: code }), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+function applyApiHeaders(request, response, env) {
+  const headers = new Headers(response.headers);
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (env.SHIPSITE_ENVIRONMENT !== "production") {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  } else {
+    headers.set("X-Frame-Options", "DENY");
+  }
+  if (!headers.has("Cache-Control")) headers.set("Cache-Control", "no-store");
+  if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+async function routeApi(request, env, ctx) {
+  const options = { projectId: env.SHIPSITE_PROJECT_ID || "" };
+  try {
+    const auth = await handleShipsiteAuth(request, env, options);
+    if (auth) return auth;
+    const relay = await handleShipsiteRelay(request, env, {
+      projectId: options.projectId,
+      fulfill: async (event, workerEnv) => {
+        const outcome = await fulfillStripeEvent(event, workerEnv);
+        if (!outcome || outcome.ok === false) return { received: false, ok: false };
+        return { received: true, ok: true, ...outcome };
+      },
+    });
+    if (relay) return relay;
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/pay/checkout" || pathname === "/api/pay/portal") {
+      const guarded = guardCheckout(request);
+      if (guarded) return guarded;
+    }
+    const handled = await handleApi(request, env, ctx);
+    if (handled) return handled;
+    return apiJsonError(404, "not_found");
+  } catch (error) {
+    console.error(`api-error:${error?.stack ?? error}`);
+    return apiJsonError(500, "server_error");
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      return applyApiHeaders(request, await routeApi(request, env, ctx), env);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

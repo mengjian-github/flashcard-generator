@@ -88,7 +88,6 @@ async function extractPdfText(
     cMapPacked: true,
     standardFontDataUrl: "/pdfjs/standard_fonts/",
     wasmUrl: "/pdfjs/wasm/",
-    isEvalSupported: false,
   }).promise;
   const total = doc.numPages;
   const chunks: string[] = [];
@@ -112,7 +111,7 @@ async function extractPdfText(
     if (pageNumber % 4 === 0) await new Promise((r) => setTimeout(r, 0));
   }
   try {
-    await doc.destroy();
+    await (doc as unknown as { destroy?: () => Promise<void> }).destroy?.();
   } catch {
     /* ignore */
   }
