@@ -1,1 +1,18 @@
-{}
+{
+  "/images/study-desk-notes.jpg": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/study-desk-notes.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/study-desk-notes.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

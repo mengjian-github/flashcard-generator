@@ -21,7 +21,7 @@ export function SiteHeader({
   const here = currentPath || pathname || "/";
   const [open, setOpen] = useState(false);
   const nav = config.nav ?? [];
-  const name = config.brandName || config.siteName || "Flashcard Generator";
+  const name = config.brandName || "Flashcard Generator";
   const logo = config.brandLogo || null;
 
   const isCurrent = (href?: string) => {
@@ -86,7 +86,7 @@ export function SiteHeader({
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   const groups = config.footerGroups ?? [];
-  const name = config.brandName || config.siteName || "Flashcard Generator";
+  const name = config.brandName || "Flashcard Generator";
   const logo = config.brandLogo || null;
   return (
     <footer className="fc-footer" data-site-footer>
