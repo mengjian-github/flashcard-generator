@@ -581,6 +581,12 @@ body {
 .fc-hero-stage {
   padding-top: 12px;
 }
+@media (max-width: 640px) {
+  /* The stage is a painted surface: keep its own inner gutter on a phone. */
+  .fc-hero-stage {
+    padding-inline: 14px;
+  }
+}
 .fc-hero {
   padding: 8px 0 12px;
 }
