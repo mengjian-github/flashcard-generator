@@ -1,0 +1,16 @@
+{
+  "name": "Flashcard Generator",
+  "short_name": "Flashcard Generator",
+  "description": "Paste your notes or upload a text PDF and get an editable flashcard deck in one click. Flip cards, drill missed ones, keep progress, export CSV — free, no sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f1f0",
+  "theme_color": "#f4f1f0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

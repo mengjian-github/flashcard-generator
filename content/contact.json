@@ -1,0 +1,102 @@
+{
+  "title": "Flashcard Generator Contact: Report a Deck or Billing Question",
+  "description": "Write to Flashcard Generator through the contact form about a wrong card, a missing feature, a Pro or Studio charge, or a privacy request. Include your input and order.",
+  "h1": "Contact Flashcard Generator",
+  "heroText": "Flashcard Generator is an independent site run by its owner. Messages sent through the form on this page reach the owner directly; there is no phone line and no separate support desk.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Choose the line that fits, and include the details that let the owner act on the message without asking twice.",
+      "items": [
+        {
+          "title": "A card that came out wrong",
+          "body": "Include the text or the file page the card came from and the card you expected to get: the term, the definition and the format you wanted. If the file is a scanned PDF with no text layer, say so, because a scan cannot be turned into cards and the form cannot see your file."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the study task you wanted to do and the deck you were working on. Requests for card templates, a different TSV layout or a longer keyboard shortcut list are read the same way."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Include the plan name, the email you paid with and the date of the charge. Refund requests point to the [refund policy](/refund/) so you know the terms before you write."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say which deck or account you want removed. Decks studied in your browser stay on your device and are cleared by the browser; anything your account holds is deleted on request. The [privacy policy](/privacy/) explains what is stored."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Some requests fall outside what the owner can do, and saying so up front saves a round trip.",
+      "items": [
+        {
+          "title": "Reading your exam paper for you",
+          "body": "The owner cannot sit your exam, grade your answers or check a definition against your course's own wording. Check the cards against your reading list before you rely on them."
+        },
+        {
+          "title": "Recovering a deck you did not save",
+          "body": "A deck that lived only in one browser tab is gone when that tab closes. Sign in before you study if you want a deck to survive a refresh or another device."
+        },
+        {
+          "title": "Refunds or disputes on another service",
+          "body": "Charges from another study tool are not handled here. Write to that service's own support."
+        }
+      ]
+    },
+    {
+      "id": "how-to-write",
+      "title": "How to send a message",
+      "body": "Use the message form on this page. It is the fastest way to reach the owner and it keeps your message with the order or deck you are asking about.",
+      "items": [
+        {
+          "title": "Put the subject in the first line",
+          "body": "One line naming the kind of message, such as a wrong card, a billing question or a deletion request, gets it to the right place."
+        },
+        {
+          "title": "Paste, do not attach",
+          "body": "Paste the text or the card you are asking about into the message. The form does not take file uploads, and the owner cannot open a file you tried to attach."
+        },
+        {
+          "title": "Expect a reply by email",
+          "body": "The owner answers through the email you give in the form, so check your spam folder if nothing arrives."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Flashcard Generator",
+            "item": "https://flashcardgenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://flashcardgenerator.online/contact/"
+          }
+        ]
+      },
+      {
+        "@type": "ContactPage",
+        "name": "Contact Flashcard Generator",
+        "url": "https://flashcardgenerator.online/contact/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Flashcard Generator",
+          "url": "https://flashcardgenerator.online/"
+        }
+      }
+    ]
+  }
+}

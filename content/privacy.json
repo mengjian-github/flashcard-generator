@@ -1,0 +1,118 @@
+{
+  "title": "Flashcard Generator Privacy Policy: What Happens to Your Notes",
+  "description": "How Flashcard Generator handles your documents and account data: your files are read in your browser and are not uploaded, and what is stored if you sign in.",
+  "h1": "Flashcard Generator Privacy Policy",
+  "heroText": "Flashcard Generator runs in your browser. The text you paste and the PDF you choose are read on your own device to build your deck, and the file is not uploaded to the site. This policy explains the rest: what the site keeps, what it does not, and how to have it removed.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-processed",
+      "title": "What is processed, and where",
+      "body": "The generation step happens in your browser: the PDF or pasted notes are parsed on your device, the term and definition pairs are extracted there, and the deck is built there.",
+      "items": [
+        {
+          "title": "Your file or notes",
+          "body": "The PDF or the text you paste is read on your device to find the terms and definitions. It is not sent to a server, so the site never holds a copy of the document you started from."
+        },
+        {
+          "title": "Your deck",
+          "body": "While you study, the deck and your study progress are kept in your browser so a refresh does not lose where you were. A deck you save to an account is stored for that account so you can open it on another device."
+        },
+        {
+          "title": "Your account",
+          "body": "If you sign in, the site stores the email address you signed in with and the decks you chose to save. Signing in uses Google; the site receives your email address and name from Google and nothing else from your Google account."
+        }
+      ]
+    },
+    {
+      "id": "what-is-kept",
+      "title": "What the site keeps",
+      "body": "Only what you give it, and only for the jobs below.",
+      "items": [
+        {
+          "title": "Decks you save",
+          "body": "Saved decks are stored so you can reopen them; they are the only user content the site keeps on its side. Deleting the deck removes it."
+        },
+        {
+          "title": "Payment records",
+          "body": "If you buy Pro or Studio, the payment provider collects the card details and a record of the charge is kept for accounting and to answer a refund request. The site never sees or stores a card number."
+        },
+        {
+          "title": "Messages",
+          "body": "A message sent through the [contact form](/contact/) is kept with the email address you give, so the owner can answer it and follow up."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-analytics",
+      "title": "Cookies and measurement",
+      "body": "The site uses the minimum cookies needed to keep you signed in and to hold your place in a deck. The [cookie policy](/cookies/) lists them.",
+      "items": [
+        {
+          "title": "No advertising or selling of data",
+          "body": "Your decks, your notes and your account email are not sold, rented or shared with advertisers."
+        },
+        {
+          "title": "Sign-in cookie",
+          "body": "One cookie keeps you signed in between visits. It is necessary for your account to work."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can use the tool without an account, and you can remove what the account holds.",
+      "items": [
+        {
+          "title": "Use without signing in",
+          "body": "Generation, study and a basic CSV export work with no account; your deck and progress stay in your browser and go when you clear it."
+        },
+        {
+          "title": "Ask for deletion",
+          "body": "To have a saved deck or your account email deleted, write through the [contact form](/contact/) from the address you signed in with and say what to remove. The owner deletes it and confirms by email."
+        },
+        {
+          "title": "Export before you delete",
+          "body": "A deck you want to keep can be exported to CSV before you ask for deletion."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Flashcard Generator",
+            "item": "https://flashcardgenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy Policy",
+            "item": "https://flashcardgenerator.online/privacy/"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Flashcard Generator Privacy Policy",
+        "url": "https://flashcardgenerator.online/privacy/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Flashcard Generator",
+          "url": "https://flashcardgenerator.online/"
+        }
+      }
+    ]
+  }
+}

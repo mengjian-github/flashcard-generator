@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-31T06:38:56.116Z",
+  "assets": {
+    "/images/study-desk-notes.jpg": {
+      "path": "/images/study-desk-notes.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A person in a white top writes with a white pen in an open notebook with pink and green sticky notes, beside a silver laptop on a light wooden desk.",
+      "subjectTags": [
+        "person writing",
+        "notebook",
+        "laptop",
+        "desk",
+        "sticky notes",
+        "pen"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-31T06:38:56.116Z",
+      "sourceEtag": "63de54b96b7590974d85d37a82889b39"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-31T06:38:56.116Z"
+  }
+}

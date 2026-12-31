@@ -1,0 +1,113 @@
+{
+  "title": "Flashcard Generator Terms of Use",
+  "description": "The terms for using Flashcard Generator: your notes stay yours, the cards are study aids, accounts and paid plans, and the limits of what the site promises.",
+  "h1": "Flashcard Generator Terms of Use",
+  "heroText": "These terms cover your use of Flashcard Generator, the free tool and the Pro and Studio plans. By using the site you accept them; if you do not, do not use the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "Flashcard Generator is an independent site run by its owner and is not affiliated with, endorsed by or sponsored by Anki, Google or any other product named on it.",
+      "items": [
+        {
+          "title": "Your material stays yours",
+          "body": "The notes, PDFs and decks you bring are yours. You keep every right to them; the site claims none and uses them only to do the job you asked for."
+        },
+        {
+          "title": "What you may not do",
+          "body": "Do not upload material you do not have the right to use, do not try to break or overload the site, and do not resell the generation service as your own."
+        },
+        {
+          "title": "Named products",
+          "body": "Anki is the flashcard software the TSV export is meant for. The name is used to say what the file is for; Flashcard Generator is a separate product."
+        }
+      ]
+    },
+    {
+      "id": "the-cards",
+      "title": "About the cards",
+      "body": "Cards are generated automatically from what you provide, and an automatic extraction can be wrong.",
+      "items": [
+        {
+          "title": "Study aid, not a source of truth",
+          "body": "A term and definition pair is the tool's reading of your text. Check a card against your course material before you rely on a definition for an exam."
+        },
+        {
+          "title": "No guarantee of accuracy",
+          "body": "The site does not promise that every card is complete or correct, or that a deck will cover every term in your material."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-payments",
+      "title": "Accounts and paid plans",
+      "body": "An account is optional. It is needed to save decks, and it is the account you pay from.",
+      "items": [
+        {
+          "title": "Sign-in",
+          "body": "Signing in uses Google. You are responsible for keeping your Google account secure; activity made through your signed-in session is treated as yours."
+        },
+        {
+          "title": "Paid plans",
+          "body": "Pro and Studio renew at the interval you chose until cancelled. Prices and limits are those shown on the [pricing page](/pricing/), and cancellation and refunds follow the [refund policy](/refund/)."
+        },
+        {
+          "title": "Price changes",
+          "body": "A price change applies to your next billing period and not to a period you already paid for. The site tells you by email before a change takes effect on your plan."
+        }
+      ]
+    },
+    {
+      "id": "liability-and-changes",
+      "title": "Liability and changes",
+      "body": "The site is provided as it is, and the terms can change as the product does.",
+      "items": [
+        {
+          "title": "No liability for results",
+          "body": "To the extent the law allows, the owner is not liable for a grade, a missed exam question or a decision made from a generated card."
+        },
+        {
+          "title": "Changes to these terms",
+          "body": "A change is posted on this page with its date. Using the site after a change means you accept the new terms."
+        },
+        {
+          "title": "Ending your use",
+          "body": "You can stop using the site at any time and ask for your account to be deleted through the [contact form](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Flashcard Generator",
+            "item": "https://flashcardgenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms of Use",
+            "item": "https://flashcardgenerator.online/terms/"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Flashcard Generator Terms of Use",
+        "url": "https://flashcardgenerator.online/terms/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Flashcard Generator",
+          "url": "https://flashcardgenerator.online/"
+        }
+      }
+    ]
+  }
+}

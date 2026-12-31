@@ -1,0 +1,24 @@
+{
+  "available": [
+    "/images/study-desk-notes.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/example-card-1.svg",
+    "/images/entities/example-card-2.svg",
+    "/images/entities/example-card-3.svg",
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-pro.svg",
+    "/images/entities/plan-studio.svg",
+    "/images/entities/pages-per-document.svg",
+    "/images/entities/characters-per-deck.svg",
+    "/images/entities/documents-per-deck.svg",
+    "/images/entities/saved-decks.svg",
+    "/images/entities/merged-multi-document-decks.svg",
+    "/images/entities/custom-card-templates.svg",
+    "/images/entities/anki-importable-tsv-export.svg",
+    "/images/entities/basic-csv-export.svg",
+    "/images/entities/session-cookie.svg",
+    "/images/entities/browser-deck-storage.svg",
+    "/images/entities/consent-record.svg"
+  ],
+  "missing": []
+}

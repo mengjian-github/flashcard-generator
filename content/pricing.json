@@ -1,0 +1,252 @@
+{
+  "title": "Flashcard Generator Pricing: Free, Pro and Studio Plans",
+  "description": "Free to generate and study decks in your browser. Pro and Studio add larger decks, merged documents, card templates and Anki-ready TSV export.",
+  "h1": "Flashcard Generator Pricing: Free, Pro and Studio Plans",
+  "heroText": "Everything in Flashcard Generator is free to generate and free to study: a text PDF or pasted notes becomes a deck you can edit, drill and export as a basic CSV. Pro and Studio are for students whose material is bigger than one short document: larger page and character limits, more documents per deck, more saved decks, custom card templates and an Anki-ready TSV file. The yearly plans cost less per month than the monthly ones.",
+  "ctas": [
+    {
+      "label": "Generate a free deck",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro_yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "studio_yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick the plan that matches the size of your material. Every tier runs the same engine and the same editable deck; the limits below are what you pay to raise.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Generate a deck from a text PDF or pasted notes, edit it in the deck editor, study with keyboard shortcuts and re-drill the cards you missed. Export a basic CSV. No sign-up and no payment."
+        },
+        {
+          "title": "Pro — $7.99 a month",
+          "body": "For a semester of notes in one place: up to 200 pages per document, 250,000 characters per deck, 5 documents per deck and 50 saved decks. Adds merged documents, custom card templates and TSV export your Anki deck can import."
+        },
+        {
+          "title": "Pro — $79.90 a year",
+          "body": "The same Pro limits and features, billed once for the year instead of every month."
+        },
+        {
+          "title": "Studio — $14.99 a month",
+          "body": "For exam season across several subjects: up to 500 pages per document, 600,000 characters per deck, 15 documents per deck and 200 saved decks. Everything in Pro, with a higher ceiling."
+        },
+        {
+          "title": "Studio — $149.90 a year",
+          "body": "The same Studio limits and features, billed once for the year instead of every month."
+        },
+        {
+          "title": "How the limits work",
+          "body": "Each document in a deck is a PDF or a pasted set of notes. A deck may hold as many documents as the plan allows, and all of them count toward the characters per deck. Saved decks are decks stored in your account; the free plan keeps a deck only in your browser. A scanned PDF with no text layer cannot be read, so convert it to a text PDF first."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The rows below are the limits and features that differ between the tiers. Everything else, including the deck editor and the keyboard study loop, is the same on all three.",
+      "table": {
+        "caption": "Limits and features by plan",
+        "columns": [
+          "Limit or feature",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pages per document",
+              "One short document",
+              "200",
+              "500"
+            ]
+          },
+          {
+            "cells": [
+              "Characters per deck",
+              "Short notes",
+              "250,000",
+              "600,000"
+            ]
+          },
+          {
+            "cells": [
+              "Documents per deck",
+              "1",
+              "5",
+              "15"
+            ]
+          },
+          {
+            "cells": [
+              "Saved decks",
+              "A handful",
+              "50",
+              "200"
+            ]
+          },
+          {
+            "cells": [
+              "Merged multi-document decks",
+              "No",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Custom card templates",
+              "No",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Anki-importable TSV export",
+              "No",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Basic CSV export",
+              "Yes",
+              "Yes",
+              "Yes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing, cancelling and refunds",
+      "body": "The short answers to the questions the plans raise. The full terms sit on the [refund policy page](/refund/), the rules for using the site are in the [terms of use](/terms/), and any billing question the answers leave open goes through the [contact form](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I charged and how does billing work?",
+      "answer": "You are charged the price shown for the plan when you subscribe: the monthly price each month, or the yearly price once for the year. Prices are in US dollars and the charge recurs at the same amount until you cancel."
+    },
+    {
+      "question": "Can I cancel at any time?",
+      "answer": "Yes. Cancel from your account and the plan stops renewing at the end of the period you have already paid for. You keep the paid features until that date."
+    },
+    {
+      "question": "What happens to my decks if I cancel?",
+      "answer": "Decks you already made keep working on the free plan. The raised limits apply again only if you resubscribe: a merged deck that uses more than one document is trimmed back to the free plan's limit."
+    },
+    {
+      "question": "Do I get a refund if a year plan does not suit me?",
+      "answer": "Refunds follow the terms on the [refund policy page](/refund/), and the site owner answers a request sent through the [contact form](/contact/)."
+    },
+    {
+      "question": "Do I have to pay to try the tool?",
+      "answer": "No. Generation, study and a basic CSV export cost nothing and need no account. Pro and Studio are for more material and more documents, not for a time-limited trial."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Flashcard Generator",
+            "item": "https://flashcardgenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://flashcardgenerator.online/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When am I charged and how does billing work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You are charged the price shown for the plan when you subscribe: the monthly price each month, or the yearly price once for the year. Prices are in US dollars and the charge recurs at the same amount until you cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel at any time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel from your account and the plan stops renewing at the end of the period you have already paid for. You keep the paid features until that date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my decks if I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Decks you already made keep working on the free plan. The raised limits apply again only if you resubscribe: a merged deck that uses more than one document is trimmed back to the free plan's limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I get a refund if a year plan does not suit me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the terms on the refund policy page, and the site owner answers a request sent through the contact form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to pay to try the tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Generation, study and a basic CSV export cost nothing and need no account. Pro and Studio are for more material and more documents, not for a time-limited trial."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

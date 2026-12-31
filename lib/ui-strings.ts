@@ -1,0 +1,103 @@
+// The words the site's own code writes, in every language the site serves.
+// Page copy lives in content/*.json; tool labels, states, errors and chrome
+// words live here. A client component never imports lib/site-config.json.
+
+/** Every string the site's code uses, in the primary language. */
+const primary = {
+  brandName: "Flashcard Generator",
+  menuOpen: "Menu",
+  menuClose: "Close",
+  skipToContent: "Skip to content",
+  freePlanNote: "Free · runs in your browser",
+
+  // Home tool
+  toolTitle: "Make flashcards from your notes",
+  notesLabel: "Paste your notes",
+  notesPlaceholder: "Paste notes or a definition list — one card per line, like\nMitosis: a division that makes identical cells\nWhen does crossing over happen? / During prophase I",
+  pdfLabel: "Or choose a text PDF",
+  pdfChoose: "Choose a PDF",
+  pdfNone: "No file chosen",
+  sampleButton: "Try a sample",
+  start: "Make cards",
+  startNotReady: "Add notes or a PDF first",
+  working: "Building your deck…",
+  readingPdf: "Reading page {page} of {total}…",
+  buildingCards: "Writing your cards…",
+  errorEmpty: "Put your notes or a PDF in first.",
+  errorNoCards:
+    "No cards found. Write one card per line as Term: definition, or a question ending in ? followed by its answer.",
+  errorPdf: "That PDF could not be read. Check it opens in your PDF reader, or paste the text instead.",
+  errorUnsupported: "Unsupported file. Choose a PDF, or paste your notes as text.",
+  errorTooBig: "This file is over {limit}. Split it or paste part of the notes instead.",
+  deckName: "Deck title",
+  deckCount: "{n} cards",
+  flipCard: "Flip card",
+  cardFront: "Front",
+  cardBack: "Back",
+  editCard: "Edit card",
+  saveCard: "Save",
+  mastered: "Mastered",
+  practiceAgain: "Practice again",
+  missedOnly: "Missed only",
+  exportCsv: "Download CSV",
+  exportTsv: "Download TSV",
+  resetDeck: "Start over",
+  cardsSavedNote: "Edits and marks stay in this browser.",
+  sampleDeckName: "Cell division sample",
+  sampleNotes:
+    "Mitosis: a division that makes identical cells\nMeiosis: a division that makes four cells with half the chromosomes\nWhen does crossing over happen? During prophase I of meiosis\nOsmosis is the movement of water across a membrane",
+
+  // Pricing
+  billingMonthly: "Monthly",
+  billingYearly: "Annual",
+  perMonth: "/mo",
+  billedYearly: "Billed {price} a year",
+  savePerYear: "Save {price} a year",
+  planFree: "Free",
+  planPro: "Pro",
+  planStudio: "Studio",
+  recommended: "Most popular",
+  buyPlan: "Get {plan}",
+  currentPlan: "Start free",
+
+  // Contact
+  contactName: "Your name",
+  contactEmail: "Reply email",
+  contactReference: "Your order or the deck you mean",
+  contactMessage: "What happened",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Message sent. We reply to the email you gave.",
+  contactError: "The message could not be sent. Check the email address and try again.",
+  contactEmpty: "Add a name, a reply email and a short description so we can look into it.",
+
+  // Footer
+  footerRights: "Flashcard Generator",
+} satisfies Record<string, string>;
+
+export type UiStringKey = keyof typeof primary;
+export type UiStrings = Record<UiStringKey, string>;
+
+const translations: Record<string, Partial<UiStrings>> = {};
+
+/** The strings of one language, the primary text filling any key it lacks. */
+export function uiStringsFor(language: string): UiStrings {
+  const code = (language || "").trim().toLowerCase();
+  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
+  return { ...primary, ...own } as UiStrings;
+}
+
+/** Fill "{name}" slots: formatMessage(t.errorTooBig, { limit: "40 MB" }). */
+export function formatMessage(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+}
+
+/** A number as this language writes it (1,234.5 or 1.234,5). */
+export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(language || "en", options).format(value);
+}
+
+/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+export function formatPrice(amount: number, currency: string, language: string): string {
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+}

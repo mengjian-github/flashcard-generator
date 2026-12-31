@@ -1,0 +1,94 @@
+{
+  "title": "Flashcard Generator Refund Policy",
+  "description": "How cancellations and refunds work for the Pro and Studio plans, what to include in a request, and what happens to your decks after you cancel.",
+  "h1": "Flashcard Generator Refund Policy",
+  "heroText": "Pro and Studio renew until you cancel. This page says how to cancel, when a refund is given, and what happens to your decks afterwards. Write through the [contact form](/contact/) to start either.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "You can cancel at any time from your account, and the plan stops renewing at the end of the period you paid for.",
+      "items": [
+        {
+          "title": "What you keep",
+          "body": "Paid features, including your raised limits, stay available until the last day of the paid period. Your decks stay in your account after that, on the free plan's limits."
+        },
+        {
+          "title": "Yearly plans",
+          "body": "A yearly plan cancelled mid-term runs to the end of its year and is not charged again. It does not switch to monthly automatically."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "When a refund is given",
+      "body": "A refund is given for a charge you did not intend, a duplicate charge, or a plan that does not work as the pricing page describes.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Write from the email you paid with, give the plan name, the date of the charge and a line on what went wrong."
+        },
+        {
+          "title": "How it is paid",
+          "body": "An approved refund goes back to the card or account you paid with through the payment provider. It reaches you on that provider's own schedule, which the owner cannot speed up."
+        },
+        {
+          "title": "Requests after the period starts",
+          "body": "A month or year already partly used is refunded for the unused part at the owner's discretion; a plan that never worked is refunded in full."
+        }
+      ]
+    },
+    {
+      "id": "after-a-refund",
+      "title": "After a refund",
+      "body": "A refunded plan returns to the free plan limits.",
+      "items": [
+        {
+          "title": "Your decks",
+          "body": "Your decks are kept. A deck that used merged documents or more than one document per deck is trimmed to the free plan's limit of one document; export a copy to CSV first if you want to keep everything."
+        },
+        {
+          "title": "Reopening a plan",
+          "body": "Buying again restores the plan's limits to the decks you kept."
+        },
+        {
+          "title": "Cancellation and refunds for other products",
+          "body": "Cancellations and refunds for another study tool are handled by that tool, not here."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Flashcard Generator",
+            "item": "https://flashcardgenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Refund Policy",
+            "item": "https://flashcardgenerator.online/refund/"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Flashcard Generator Refund Policy",
+        "url": "https://flashcardgenerator.online/refund/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Flashcard Generator",
+          "url": "https://flashcardgenerator.online/"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "title": "Flashcard Generator Cookie Policy",
+  "description": "The cookies Flashcard Generator sets, why each one exists, and how to clear the deck and progress stored in your browser.",
+  "h1": "Flashcard Generator Cookie Policy",
+  "heroText": "This page lists the cookies Flashcard Generator sets and the browser storage it uses to keep your editable deck and your place in it. The tool's generation itself runs in your browser and needs no cookie.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-set",
+      "title": "Cookies the site sets",
+      "body": "Only cookies that make the account and the study session work, plus the first-party count described below. There are no advertising cookies.",
+      "table": {
+        "caption": "Cookies and storage",
+        "columns": [
+          "Name or type",
+          "Purpose",
+          "Set when",
+          "Lifetime"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Session cookie",
+              "Keeps you signed in to your account",
+              "You sign in",
+              "Until sign-out or expiry"
+            ]
+          },
+          {
+            "cells": [
+              "Browser deck storage",
+              "Holds the editable deck and study progress on your device",
+              "You generate a deck",
+              "Until you clear it"
+            ]
+          },
+          {
+            "cells": [
+              "Consent record",
+              "Remembers your answer to the measurement question, if the site asks one",
+              "You choose on the banner",
+              "Until you clear it"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "browser-storage",
+      "title": "Storage in your browser",
+      "body": "Because the tool runs in your browser, your editable deck and where you are in it are kept in your browser's own storage, not on the site's servers.",
+      "items": [
+        {
+          "title": "Clearing your deck",
+          "body": "Clearing site data in your browser removes the stored deck and your study progress with it. A deck saved to your account is unaffected."
+        },
+        {
+          "title": "Clearing cookies",
+          "body": "Blocking cookies signs you out but does not stop the free tool: generation, study and the CSV export still work in your browser, though a saved deck needs a fresh sign-in."
+        }
+      ]
+    },
+    {
+      "id": "controlling",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you block or delete cookies for this site.",
+      "items": [
+        {
+          "title": "Measurement",
+          "body": "The site does not use a third-party advertising cookie. A small first-party count of page views helps see whether the tool is used; it does not follow you to other sites."
+        },
+        {
+          "title": "Your browser's controls",
+          "body": "Use your browser's privacy settings to block or clear cookies and storage for this site. See the [privacy policy](/privacy/) for what is kept if you have an account."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Flashcard Generator",
+            "item": "https://flashcardgenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cookie Policy",
+            "item": "https://flashcardgenerator.online/cookies/"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Flashcard Generator Cookie Policy",
+        "url": "https://flashcardgenerator.online/cookies/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Flashcard Generator",
+          "url": "https://flashcardgenerator.online/"
+        }
+      }
+    ]
+  }
+}
