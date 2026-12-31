@@ -47,7 +47,7 @@ const primary = {
   cardsSavedNote: "Edits and marks stay in this browser.",
   sampleDeckName: "Cell division sample",
   sampleNotes:
-    "Mitosis: a division that makes identical cells\nMeiosis: a division that makes four cells with half the chromosomes\nWhen does crossing over happen? During prophase I of meiosis\nOsmosis is the movement of water across a membrane",
+    "Mitosis: a division that makes identical cells\nMeiosis: a division that makes four cells with half the chromosomes\nWhen does crossing over happen? During prophase I of meiosis\nOsmosis is the movement of water across a membrane\nPhotosynthesis: the process plants use to turn light into chemical energy\nDiffusion is the movement of particles from crowded to empty space",
 
   // Pricing
   billingMonthly: "Monthly",

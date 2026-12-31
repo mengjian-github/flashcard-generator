@@ -30,6 +30,8 @@ function cleanLine(raw: string): string {
   return line.trim();
 }
 
+const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
 /** Turn pasted notes into front/back cards. */
 export function parseNotes(text: string): Card[] {
   const lines = String(text ?? "")
@@ -43,19 +45,31 @@ export function parseNotes(text: string): Card[] {
     // Term: definition  (or Term — definition / Term - definition)
     const colon = /^(.{1,120}?)\s*[:：]\s+(.+)$/.exec(line);
     if (colon && colon[1].trim().length >= 2 && colon[2].trim().length >= 2) {
-      cards.push({ id: nextId(), front: colon[1].trim(), back: colon[2].trim(), mark: "new" });
+      cards.push({ id: nextId(), front: colon[1].trim(), back: cap(colon[2].trim()), mark: "new" });
       continue;
     }
     const dash = /^(.{2,120}?)\s+[–—]\s+(.+)$/.exec(line);
     if (dash) {
-      cards.push({ id: nextId(), front: dash[1].trim(), back: dash[2].trim(), mark: "new" });
+      cards.push({ id: nextId(), front: dash[1].trim(), back: cap(dash[2].trim()), mark: "new" });
+      continue;
+    }
+    // Question and its answer on the same line.
+    const qa = /^(.{2,}\?)\s+(.{2,})$/.exec(line);
+    if (qa) {
+      cards.push({ id: nextId(), front: qa[1].trim(), back: cap(qa[2].trim()), mark: "new" });
+      continue;
+    }
+    // "X is Y" phrasing: the subject is the front, the predicate the back.
+    const isPhrase = /^([^.!?]{2,60}?)\s+is\s+(.{3,})$/i.exec(line);
+    if (isPhrase) {
+      cards.push({ id: nextId(), front: isPhrase[1].trim(), back: cap(isPhrase[2].trim()), mark: "new" });
       continue;
     }
     // Question line followed by its answer line.
     if (/\?\s*$/.test(line) && i + 1 < lines.length) {
       const answer = cleanLine(lines[i + 1]).replace(/^(?:A|Answer)\s*:\s*/i, "");
       if (answer && !/\?\s*$/.test(answer)) {
-        cards.push({ id: nextId(), front: line, back: answer, mark: "new" });
+        cards.push({ id: nextId(), front: line, back: cap(answer), mark: "new" });
         i++;
         continue;
       }
@@ -65,7 +79,7 @@ export function parseNotes(text: string): Card[] {
       const next = cleanLine(lines[i + 1]);
       const labelled = /^(?:A|Answer|Definition|Def)\s*[:：]\s*(.+)$/i.exec(next);
       if (labelled) {
-        cards.push({ id: nextId(), front: line, back: labelled[1].trim(), mark: "new" });
+        cards.push({ id: nextId(), front: line, back: cap(labelled[1].trim()), mark: "new" });
         i++;
         continue;
       }
