@@ -65,7 +65,7 @@ async function downloadBytes(page, locator, name) {
   const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), locator.click()]);
   const p = await dl.path();
   const buf = fs.readFileSync(p);
-  results.downloads.push({ name, bytes: buf.length, file: dl.suggestedFilename() });
+  results.downloads.push({ name, ok: buf.length > 0, type: buf.toString("utf8", 0, 1) === '"' ? "CSV" : "text", bytes: buf.length, file: dl.suggestedFilename() });
   return buf;
 }
 
@@ -125,10 +125,23 @@ async function toolFlow(page, label) {
   const csvLines = csvText.trim().split(/\r?\n/);
   record(`${label} csv download`, csvText.startsWith('"Front","Back"') && csvLines.length === 4 && /edited/.test(csvText), `lines=${csvLines.length} bytes=${csv.length}`);
 
-  const tsv = await downloadBytes(page, tools.locator("button").nth(4), `${label}-tsv`);
-  const tsvText = tsv.toString("utf8");
-  const tsvLines = tsvText.trim().split(/\r?\n/);
-  record(`${label} tsv download`, tsvLines.length === 3 && tsvLines[0].includes("\tMitochondria"), `lines=${tsvLines.length} bytes=${tsv.length}`);
+  // Anki TSV is the paid export: the free click shows the export offer with the entry checkout link.
+  let tsvDownloaded = false;
+  const onDl = () => { tsvDownloaded = true; };
+  page.on("download", onDl);
+  await tools.locator("button").nth(4).click();
+  const exportOffer = root.locator('[data-shipsite-paywall][data-shipsite-moment="export"]');
+  await exportOffer.waitFor({ state: "visible", timeout: 5000 }).catch(() => {});
+  const offerLink = exportOffer.locator("a[data-shipsite-checkout]").first();
+  const offerHref = (await offerLink.count()) ? await offerLink.getAttribute("href") : "";
+  const offerProduct = (await offerLink.count()) ? await offerLink.getAttribute("data-product") : "";
+  await page.waitForTimeout(600);
+  page.off("download", onDl);
+  record(
+    `${label} tsv export offer`,
+    !tsvDownloaded && /^\/api\/pay\/checkout\?plan=pro/.test(offerHref || "") && offerProduct === "pro",
+    `href=${offerHref} product=${offerProduct} downloaded=${tsvDownloaded}`
+  );
 
   // reset
   await tools.locator("button").last().click();
@@ -145,8 +158,10 @@ async function toolFlow(page, label) {
   const errText = (await err.count()) ? await err.first().innerText() : "";
   record(`${label} invalid input error`, errText.length > 0, errText.slice(0, 80));
 
-  // sample button
-  await root.locator(".fc-controls .fc-quiet").first().click();
+  // sample button (marked example + visible credit)
+  const credit = root.locator("[data-shipsite-example-credit]").first();
+  record(`${label} sample credit`, (await credit.count()) > 0 && (await credit.innerText()).trim().length > 10, `credit="${((await credit.count()) ? await credit.innerText() : "").slice(0, 60)}"`);
+  await root.locator("[data-shipsite-example]").first().click();
   const sampleVal = await notes.inputValue();
   await primary.click();
   await root.locator("[data-tool-output]").waitFor({ state: "visible", timeout: 20000 });
@@ -237,7 +252,12 @@ async function run() {
     els.every((e) => {
       const h = e.getAttribute("href") || "";
       const p = e.getAttribute("data-product") || "";
-      return h === `/api/pay/checkout?plan=${p}`;
+      try {
+        const u = new URL(h, "http://local.test");
+        return u.pathname === "/api/pay/checkout" && u.searchParams.get("plan") === p;
+      } catch {
+        return false;
+      }
     })
   );
   record("pricing checkout hrefs", hrefsOk && before.length >= 4, `links=${before.length}`);
@@ -319,7 +339,7 @@ async function run() {
           const text = buf.toString("utf8");
           const lines = text.trim().split(/\r?\n/).length;
           ok = cards > 0 && text.startsWith('"Front","Back"') && lines > 1;
-          results.downloads.push({ name: "real-pdf-csv", bytes: buf.length, file: dl.suggestedFilename() });
+          results.downloads.push({ name: "real-pdf-csv", ok, type: "CSV", bytes: buf.length, file: dl.suggestedFilename() });
           detail = `${cards} cards, csv ${lines - 1} rows ${buf.length} bytes, ${secs}s`;
         } else {
           detail = errored ? `error: ${errored.slice(0, 100)} (${secs}s)` : `no result after ${secs}s`;

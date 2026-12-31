@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
+import { LimitCard, OfferCard } from "@/components/Paywall";
+import { trackFunnel } from "@/lib/shipsite-events";
+
+// Pricing contract tier limits: what Pro lifts for the two metered inputs.
+const PAID_LIMITS = { pages: 200, chars: 250000 };
 // Task events are reported by the measurement kit from this tool root's
 // data-capability / data-operation / data-state (components/SiteEvents.tsx),
 // so the tool never reports them itself.
@@ -152,6 +157,9 @@ export default function FlashcardTool({
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
+  const [plan, setPlan] = useState("free");
+  const [limit, setLimit] = useState<{ kind: "pages" | "chars"; n: number; free: number } | null>(null);
+  const [exportOffer, setExportOffer] = useState(false);
   const [cards, setCards] = useState<Card[]>([]);
   const [title, setTitle] = useState(deckTitle || "Untitled deck");
   const [missedOnly, setMissedOnly] = useState(false);
@@ -161,6 +169,36 @@ export default function FlashcardTool({
   const fileRef = useRef<HTMLInputElement | null>(null);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const restored = useRef(false);
+
+  // Which plan this visitor has (free by default); the Anki TSV gate follows it.
+  // Asked once a deck exists, so a page the visitor leaves at once fires no request.
+  const planAsked = useRef(false);
+  useEffect(() => {
+    if (state !== "success" || planAsked.current) return;
+    planAsked.current = true;
+    let alive = true;
+    fetch("/api/pay/plan", { credentials: "same-origin", keepalive: true })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { plan?: string } | null) => {
+        if (alive && data && typeof data.plan === "string") setPlan(data.plan);
+      })
+      .catch(() => {
+        /* no Worker behind this preview: the free path is unchanged */
+      });
+    return () => {
+      alive = false;
+    };
+  }, [state]);
+
+  // Funnel: the offer card is a paywall moment, reported where it appears.
+  useEffect(() => {
+    if (state !== "success") return;
+    trackFunnel("paywall_shown", {
+      where: exportOffer ? "export" : "result",
+      moment: exportOffer ? "export" : "result",
+      offer_id: "pro-intro",
+    });
+  }, [state, exportOffer]);
 
   // Restore a saved deck once, after mount.
   useEffect(() => {
@@ -220,6 +258,45 @@ export default function FlashcardTool({
     [t, state, cards.length]
   );
 
+  // Meter the job against the visitor's plan. A missing Worker or a network
+  // error never blocks the free path; an over-limit job still returns its deck.
+  const claimUsage = useCallback(async (pages: number, characters: number) => {
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 5000);
+      const res = await fetch("/api/usage/claim", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        signal: ctl.signal,
+        body: JSON.stringify({
+          kind: "generate",
+          pages,
+          characters,
+          documents: 1,
+          idempotency_key: `run-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+        }),
+      }).finally(() => clearTimeout(timer));
+      if (!res.ok) return;
+      const data = (await res.json()) as {
+        allowed?: boolean;
+        error?: string;
+        plan?: string;
+        limits?: { pages_per_document?: number; characters_per_deck?: number };
+      };
+      if (data && typeof data.plan === "string") setPlan(data.plan);
+      if (data && data.allowed === false) {
+        if (data.error === "limit_pages") {
+          setLimit({ kind: "pages", n: pages, free: Number(data.limits?.pages_per_document) || 50 });
+        } else if (data.error === "limit_characters") {
+          setLimit({ kind: "chars", n: characters, free: Number(data.limits?.characters_per_deck) || 80000 });
+        }
+      }
+    } catch {
+      /* offline or static hosting: the free path still works */
+    }
+  }, []);
+
   async function run() {
     if (busy) return;
     if (!ready) {
@@ -230,15 +307,19 @@ export default function FlashcardTool({
     }
     setError("");
     setStatus("");
+    setLimit(null);
+    setExportOffer(false);
     setBusy(true);
     setState("working");
     void trackTaskStart();
     try {
       let text = notes;
+      let pdfPages = 0;
       if (file) {
         setProgress({ stage: "pdf", page: 0, total: 0 });
         try {
           const pdfText = await extractPdfText(file, (page, total) => {
+            pdfPages = total;
             setProgress({ stage: "pdf", page, total });
           });
           text = [notes, pdfText].filter(Boolean).join("\n");
@@ -266,6 +347,7 @@ export default function FlashcardTool({
         void trackTaskError("no_cards");
         return;
       }
+      await claimUsage(pdfPages, text.length);
       setCards(parsed);
       setTitle((cur) => (cur && cur !== "Untitled deck" && cur !== deckTitle ? cur : file ? file.name.replace(/\.pdf$/i, "") : deckTitle || "Untitled deck"));
       setFlipped({});
@@ -306,6 +388,8 @@ export default function FlashcardTool({
     setEditing({});
     setError("");
     setStatus("");
+    setLimit(null);
+    setExportOffer(false);
     setState("idle");
     setProgress(null);
     try {
@@ -330,6 +414,10 @@ export default function FlashcardTool({
     download(`${safeName(title)}.csv`, "text/csv;charset=utf-8", `"Front","Back"\n${rows.join("\n")}\n`);
   }
   function exportTsv() {
+    if (plan !== "pro" && plan !== "studio") {
+      setExportOffer(true);
+      return;
+    }
     const clean = (v: string) => v.replace(/[\t\r\n]+/g, " ").trim();
     const rows = cards.map((c) => `${clean(c.front)}\t${clean(c.back)}`);
     download(`${safeName(title)}-anki.txt`, "text/tab-separated-values;charset=utf-8", `${rows.join("\n")}\n`);
@@ -350,6 +438,7 @@ export default function FlashcardTool({
           <textarea
             id="fc-notes"
             name="notes"
+            data-tool-input="notes"
             className="fc-textarea"
             ref={notesRef}
             value={notes}
@@ -384,6 +473,7 @@ export default function FlashcardTool({
                 ref={fileRef}
                 id="fc-pdf"
                 name="pdf"
+                data-tool-input="pdf"
                 type="file"
                 accept="application/pdf,.pdf"
                 aria-labelledby="fc-pdf-label"
@@ -402,7 +492,8 @@ export default function FlashcardTool({
       <div className="fc-controls">
         <button
           type="button"
-          className="ss-primary fc-primary"
+          className="ss-primary fc-primary primary"
+          data-jtbd-action
           data-primary-action
           aria-disabled={ready && !busy ? undefined : "true"}
           aria-busy={busy ? "true" : undefined}
@@ -410,10 +501,45 @@ export default function FlashcardTool({
         >
           {busy ? t.working : ready ? t.start : t.startNotReady}
         </button>
-        <button type="button" className="fc-quiet" onClick={loadSample}>
+        <button
+          type="button"
+          className="fc-quiet"
+          data-shipsite-example
+          data-shipsite-sample
+          onClick={loadSample}
+        >
           {t.sampleButton}
         </button>
       </div>
+      <p className="fc-sample-credit" data-shipsite-example-credit data-shipsite-sample>
+        {t.sampleCredit}
+      </p>
+
+      {limit && (
+        <LimitCard
+          id="fc-limit"
+          limit={{
+            free: limit.free,
+            paid: limit.kind === "pages" ? PAID_LIMITS.pages : PAID_LIMITS.chars,
+            unit: limit.kind === "pages" ? t.limitPagesUnit : t.limitCharsUnit,
+          }}
+          title={
+            limit.kind === "pages"
+              ? formatMessage(t.limitPagesTitle, { n: limit.n, free: limit.free })
+              : formatMessage(t.limitCharsTitle, { n: limit.n, free: limit.free })
+          }
+          freeLabel={t.limitFreeLabel}
+          paidLabel={t.limitPaidLabel}
+          workaround={formatMessage(t.limitWorkaround, { free: limit.free })}
+          offer={{
+            id: "pro-intro",
+            tierId: "pro",
+            button: t.offerProButton,
+            terms: t.offerProTerms,
+            href: "/api/pay/checkout?plan=pro",
+          }}
+        />
+      )}
 
       {progress && (
         <div className="fc-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressValue(progress)}>
@@ -441,6 +567,7 @@ export default function FlashcardTool({
       )}
 
       {state === "success" && cards.length > 0 && (
+        <>
         <div className="fc-deck" ref={resultRef} data-tool-output data-state={state}>
           <div className="fc-deck-head">
             <p className="fc-deck-count" aria-live="polite">
@@ -567,16 +694,46 @@ export default function FlashcardTool({
               {t.exportCsv}
             </button>
             <button type="button" className="fc-secondary" onClick={exportTsv}>
-              {t.exportTsv}
+              {plan === "pro" || plan === "studio" ? t.exportTsv : t.unlockTsv}
             </button>
             <button type="button" className="fc-quiet" onClick={resetAll}>
               {t.resetDeck}
             </button>
           </div>
+        </div>
           <p className="fc-price-note" style={{ marginTop: 10 }}>
             {t.cardsSavedNote}
           </p>
-        </div>
+          {exportOffer ? (
+            <OfferCard
+              moment="export"
+              offer={{
+                id: "pro-intro",
+                tierId: "pro",
+                button: t.offerProButton,
+                terms: t.offerProTerms,
+                href: "/api/pay/checkout?plan=pro",
+              }}
+              title={t.offerTsvTitle}
+              bullets={[t.offerProBullet1, t.offerProBullet2]}
+              workaround={t.offerWorkaround}
+            />
+          ) : (
+            <OfferCard
+              moment="result"
+              offer={{
+                id: "pro-intro",
+                tierId: "pro",
+                button: t.offerProButton,
+                terms: t.offerProTerms,
+                href: "/api/pay/checkout?plan=pro",
+              }}
+              title={t.offerProTitle}
+              bullets={[t.offerProBullet1, t.offerProBullet2]}
+              workaround={t.offerWorkaround}
+            />
+          )}
+        </>
       )}
     </section>
   );

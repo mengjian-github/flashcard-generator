@@ -18,6 +18,7 @@ const primary = {
   pdfChoose: "Choose a PDF",
   pdfNone: "No file chosen",
   sampleButton: "Try a sample",
+  sampleCredit: "Sample: six biology terms written for this site and released as CC0 (public domain). It fills the notes box and can be edited or cleared.",
   start: "Make cards",
   startNotReady: "Add notes or a PDF first",
   working: "Building your deck…",
@@ -41,6 +42,7 @@ const primary = {
   missedOnly: "Missed only",
   exportCsv: "Download CSV",
   exportTsv: "Download TSV",
+  unlockTsv: "Unlock Anki TSV",
   resetDeck: "Start over",
   cardsSavedNote: "Edits and marks stay in this browser.",
   sampleDeckName: "Cell division sample",
@@ -70,6 +72,22 @@ const primary = {
   contactSent: "Message sent. We reply to the email you gave.",
   contactError: "The message could not be sent. Check the email address and try again.",
   contactEmpty: "Add a name, a reply email and a short description so we can look into it.",
+
+  // Paywall cards
+  offerProTitle: "Keep this deck — export it straight to Anki",
+  offerProBullet1: "Anki-ready TSV export",
+  offerProBullet2: "PDFs up to 200 pages and notes up to 250,000 characters",
+  offerProButton: "Unlock Pro — $7.99/month",
+  offerProTerms: "$7.99/month, billed monthly. Cancel anytime.",
+  offerWorkaround: "CSV export still works free.",
+  offerTsvTitle: "Anki TSV export is part of Pro",
+  limitPagesTitle: "This PDF has {n} pages. Free reads up to {free}.",
+  limitCharsTitle: "These notes run to {n} characters. Free reads up to {free}.",
+  limitFreeLabel: "Free",
+  limitPaidLabel: "Pro",
+  limitPagesUnit: "pages",
+  limitCharsUnit: "characters",
+  limitWorkaround: "Trim it under {free} and keep going free.",
 
   // Footer
   footerRights: "Flashcard Generator",
