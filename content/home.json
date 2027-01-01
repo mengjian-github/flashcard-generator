@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Paste a PDF or your notes, get a deck",
-      "body": "The tool reads a text PDF or the notes you paste, pulls out the terms, definitions, questions and answers already in your material, and hands back a deck you can edit card by card. Nothing is uploaded: the file is read and the deck is built inside your browser.",
+      "body": "This flashcard generator reads a text PDF or the notes you paste, pulls out the terms, definitions, questions and answers already in your material, and hands back a deck you can edit card by card. Nothing is uploaded: the file is read and the deck is built inside your browser.",
       "items": [
         {
           "title": "No sign-up in the way",
@@ -34,7 +34,7 @@
     {
       "id": "how-it-works",
       "title": "How the cards get made",
-      "body": "Generation is rule-based, so you can see exactly where each card came from. It looks for the definition patterns your notes already use instead of inventing facts, and the same text always produces the same deck. The [questions below](#faq) cover the rest.",
+      "body": "Generation in this flashcard generator is rule-based, so you can see exactly where each card came from. It looks for the definition patterns your notes already use instead of inventing facts, and the same text always produces the same deck. The [questions below](#faq) cover the rest.",
       "items": [
         {
           "title": "What gets extracted",
@@ -53,7 +53,7 @@
     {
       "id": "file-limits",
       "title": "What fits in one run",
-      "body": "Limits are shown before you start, never only after an error, and every file that does not fit gets a plain reason and a next step. [Every plan's limits are on the pricing page](/pricing/).",
+      "body": "This flashcard generator shows limits before you start, never only after an error, and every file that does not fit gets a plain reason and a next step. [Every plan's limits are on the pricing page](/pricing/).",
       "items": [
         {
           "title": "More than the limit",
@@ -72,18 +72,18 @@
         },
         {
           "title": "Where study progress lives",
-          "body": "Every mark, the missed-card set and your place in the deck are written to this browser as you go. Reopen the page on the same device and study progress is exactly where you left it; nothing syncs to another device."
+          "body": "This flashcard generator writes every mark, the missed-card set and your place in the deck to this browser as you go. Reopen the page on the same device and study progress is exactly where you left it; nothing syncs to another device."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "A worked example: lecture notes to ready cards",
-      "body": "Here is the same material before and after, so you can judge what the output looks like before you upload anything of your own.",
+      "body": "Here is the same material before and after, so you can judge what this flashcard generator outputs before you upload anything of your own.",
       "items": [
         {
           "title": "The verification that matters",
-          "body": "Before you trust the deck, flip ten random cards and check each back against the source sentence. A card you cannot trace back to your notes is one to edit or delete."
+          "body": "Before you trust a deck from this flashcard generator, flip ten random cards and check each back against the source sentence. A card you cannot trace back to your notes is one to edit or delete."
         }
       ],
       "table": {
@@ -134,7 +134,7 @@
       "items": [
         {
           "title": "What the button does",
-          "body": "It fills the notes box with the sample and runs the same rule-based extraction your own material goes through. It is not a demo mode: the deck it returns can be flipped, edited, marked and exported exactly like one made from your notes."
+          "body": "It fills the notes box with the sample and runs the same rule-based extraction the flashcard generator applies to your own material. It is not a demo mode: the deck it returns can be flipped, edited, marked and exported exactly like one made from your notes."
         },
         {
           "title": "What to look at first",
@@ -145,7 +145,7 @@
     {
       "id": "sample-input-output",
       "title": "Six lines in, six cards out: the sample checked line by line",
-      "body": "Below is the sample exactly as it sits in the notes box, next to the card each line turns into. Both columns are what the live page showed when the extraction was run on 1 January 2027.",
+      "body": "Below is the sample exactly as it sits in the notes box in this flashcard generator, next to the card each line turns into. Both columns are what the live page showed when the extraction was run on 1 January 2027.",
       "table": {
         "caption": "The sample notes and the cards they produced",
         "columns": [
@@ -219,7 +219,7 @@
         },
         {
           "title": "Term is definition",
-          "body": "A sentence that defines its own subject. The subject becomes the front and the rest becomes the back."
+          "body": "A sentence that defines its own subject; this flashcard generator takes the subject as the front and the rest as the back."
         },
         {
           "title": "Question? Answer",
@@ -250,7 +250,7 @@
         },
         {
           "title": "Keyboard",
-          "body": "The card itself takes focus. Space or Enter flips it, M toggles Mastered, and A toggles Practice again, so a pass through twenty cards never needs the mouse."
+          "body": "The card itself takes focus. Space or Enter flips it, M toggles Mastered, and A toggles Practice again, so a pass through twenty cards in this flashcard generator never needs the mouse."
         }
       ]
     },
@@ -269,18 +269,18 @@
         },
         {
           "title": "Long documents",
-          "body": "On the free plan a PDF over 50 pages or notes over 80,000 characters stop the run before it starts, with the excess named and the choice of splitting the document or comparing plans."
+          "body": "On the free plan this flashcard generator stops a PDF over 50 pages or notes over 80,000 characters before the run starts, with the excess named and the choice of splitting the document or comparing plans."
         }
       ]
     },
     {
       "id": "csv-export",
       "title": "Export the CSV and check both columns in a spreadsheet",
-      "body": "Download CSV writes the deck as a two-column file with the front in the first column and the back in the second, which opens directly in Excel, Numbers or Google Sheets. This export is free on every plan and needs no account, and nothing else comes with it: no formatting, no template, no hidden extra columns. Open the file, read down column A and column B, and check that every row has a front and a back. The usual fault is a line of the notes that was read as a card when it should have been skipped, or a back that keeps a stray word from the source. Fix those cards in the tool and export again.",
+      "body": "Download CSV on this flashcard generator writes the deck as a two-column file with the front in the first column and the back in the second, which opens directly in Excel, Numbers or Google Sheets. This export is free on every plan and needs no account, and nothing else comes with it: no formatting, no template, no hidden extra columns. Open the file, read down column A and column B, and check that every row has a front and a back. The usual fault is a line of the notes that was read as a card when it should have been skipped, or a back that keeps a stray word from the source. Fix those cards in the tool and export again.",
       "items": [
         {
           "title": "What the CSV is for",
-          "body": "A two-column file is the plainest form a flashcard creator can leave behind: it opens anywhere and can be imported by spreadsheet-based tools."
+          "body": "A two-column file is the plainest form this flashcard generator can leave behind: it opens anywhere and can be imported by spreadsheet-based tools."
         },
         {
           "title": "Anki-ready TSV",
@@ -291,7 +291,7 @@
     {
       "id": "back-to-notes",
       "title": "Take the corrected deck back to the notes box and keep practising",
-      "body": "Edits, marks, the deck title and your place in the deck are written to this browser, so closing the tab does not lose the set: reopen the page on the same device and the deck is where you left it. Clearing site data on that device clears the saved decks too, and nothing syncs to a second device unless you save it to an account. When you want to change the cards at the source rather than one at a time, edit the lines in the notes box and press Make cards again. That is the whole loop for turning a PDF to flashcards and notes into cards here: paste or upload, read the deck, fix the lines the rules misread, mark what you know, narrow to the missed cards, and export the two columns when the deck is worth keeping.",
+      "body": "Edits, marks, the deck title and your place in the deck are written to this browser, so closing the tab does not lose the set: reopen the page on the same device and the deck is where you left it. Clearing site data on that device clears the saved decks too, and nothing syncs to a second device unless you save it to an account. When you want to change the cards at the source rather than one at a time, edit the lines in the notes box and press Make cards again. That is the whole loop for turning a PDF to flashcards and notes into cards in this flashcard generator: paste or upload, read the deck, fix the lines the rules misread, mark what you know, narrow to the missed cards, and export the two columns when the deck is worth keeping.",
       "items": [
         {
           "title": "Start over",
@@ -299,7 +299,7 @@
         },
         {
           "title": "Where the limits come from",
-          "body": "The tool, the study loop and the CSV export stay free; the paid plans raise page and character ceilings and add merged documents, card templates and TSV export."
+          "body": "The tool, the study loop and the CSV export stay free in this flashcard generator; the paid plans raise page and character ceilings and add merged documents, card templates and TSV export."
         }
       ]
     },
@@ -331,7 +331,7 @@
     },
     {
       "question": "How many cards will one handout give me?",
-      "answer": "It depends on how much of the page is written as definitions or questions. A dense glossary page can give a card for nearly every line; a narrative paragraph may give only two or three. The tool says how many it found before you save."
+      "answer": "It depends on how much of the page is written as definitions or questions. A dense glossary page can give a card for nearly every line; a narrative paragraph may give only two or three. The flashcard generator says how many cards it found before you save."
     },
     {
       "question": "Can I use a scanned PDF or a photo of my notes?",
