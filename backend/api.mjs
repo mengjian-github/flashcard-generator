@@ -1003,7 +1003,7 @@ async function handleAuthFallback(request, env, url) {
     return json({ ok: true }, 200, { 'Set-Cookie': clearCookieHeader(COOKIE, url) });
   }
   if (pathname === '/api/auth/config') {
-    return json({ ok: true, signInReady: false });
+    return json({ sign_in_ready: false });
   }
   return null;
 }
