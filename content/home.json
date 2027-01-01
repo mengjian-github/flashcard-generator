@@ -128,6 +128,182 @@
       }
     },
     {
+      "id": "sample-run",
+      "title": "Paste notes, press Try a sample, and see a deck that already works",
+      "body": "The fastest way to judge this flashcard generator is to watch it work on text you did not write. Open the tool, press Try a sample, and the notes box fills with six lines of biology about cell division and transport across membranes. The cards appear below the box in the same click, one card per line: Mitosis, Meiosis, When does crossing over happen?, Osmosis, Photosynthesis and Diffusion. Nothing is typed into a separate editor and nothing is uploaded; the deck is built in this browser from the six lines you can already read. The sample text was written for this site and released as CC0, so you can edit it, clear it and paste your own notes over it.",
+      "items": [
+        {
+          "title": "What the button does",
+          "body": "It fills the notes box with the sample and runs the same rule-based extraction your own material goes through. It is not a demo mode: the deck it returns can be flipped, edited, marked and exported exactly like one made from your notes."
+        },
+        {
+          "title": "What to look at first",
+          "body": "Read the count under the deck, six cards from six lines, then flip two of them. Each back should say something you can point to in the notes box above."
+        }
+      ]
+    },
+    {
+      "id": "sample-input-output",
+      "title": "Six lines in, six cards out: the sample checked line by line",
+      "body": "Below is the sample exactly as it sits in the notes box, next to the card each line turns into. Both columns are what the live page showed when the extraction was run on 1 January 2027.",
+      "table": {
+        "caption": "The sample notes and the cards they produced",
+        "columns": [
+          "Line pasted into the notes box",
+          "Card front and back it produced"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mitosis: a division that makes identical cells",
+              "Front: Mitosis — Back: A division that makes identical cells"
+            ]
+          },
+          {
+            "cells": [
+              "Meiosis: a division that makes four cells with half the chromosomes",
+              "Front: Meiosis — Back: A division that makes four cells with half the chromosomes"
+            ]
+          },
+          {
+            "cells": [
+              "When does crossing over happen? During prophase I of meiosis",
+              "Front: When does crossing over happen? — Back: During prophase I of meiosis"
+            ]
+          },
+          {
+            "cells": [
+              "Osmosis is the movement of water across a membrane",
+              "Front: Osmosis — Back: The movement of water across a membrane"
+            ]
+          },
+          {
+            "cells": [
+              "Photosynthesis: the process plants use to turn light into chemical energy",
+              "Front: Photosynthesis — Back: The process plants use to turn light into chemical energy"
+            ]
+          },
+          {
+            "cells": [
+              "Diffusion is the movement of particles from crowded to empty space",
+              "Front: Diffusion — Back: The movement of particles from crowded to empty space"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Colon lines lose the colon",
+          "body": "Mitosis: a division that makes identical cells becomes a front of Mitosis and a back of A division that makes identical cells. The first letter of the back is capitalised for reading; the wording is untouched."
+        },
+        {
+          "title": "'X is' lines split at the verb",
+          "body": "Osmosis is the movement of water across a membrane keeps Osmosis as the front and drops the words is the from the back. Diffusion behaves the same way."
+        },
+        {
+          "title": "Question lines keep the question mark",
+          "body": "When does crossing over happen? During prophase I of meiosis puts the question on the front as written and the answer on the back, because a question mark is not a label the tool needs to tidy."
+        }
+      ],
+      "body2": "",
+      "items_note": ""
+    },
+    {
+      "id": "rule-formats",
+      "title": "The line shapes the rules read, and the lines they leave blank",
+      "body": "Extraction is rule-based, so what comes back depends on how the notes are written rather than on a language model guessing at meaning. Four patterns cover almost everything this flashcard generator recognises.",
+      "items": [
+        {
+          "title": "Term: definition",
+          "body": "A short label, a colon, then the explanation on the same line. This is the pattern the sample leans on, and the one that works best on glossary pages."
+        },
+        {
+          "title": "Term is definition",
+          "body": "A sentence that defines its own subject. The subject becomes the front and the rest becomes the back."
+        },
+        {
+          "title": "Question? Answer",
+          "body": "A line that asks something and answers it. Anything ending in a question mark is treated as a card front."
+        },
+        {
+          "title": "Heading, then definition",
+          "body": "A short line standing alone above a line that explains it becomes a front, so headings in a handout are not wasted."
+        },
+        {
+          "title": "Lines that are skipped",
+          "body": "Anything carrying none of those shapes is left blank rather than guessed at: a narrative paragraph written in full sentences, a bulleted list with no explanations, a page number, a running header, a table of numbers, a date. A dense glossary page can therefore yield a card for nearly every line while three pages of prose may give only a handful. When nothing at all is found, the page says so instead of returning an empty deck, and suggests writing one card per line as Term: definition, or a question ending in a question mark followed by its answer."
+        }
+      ]
+    },
+    {
+      "id": "check-a-card",
+      "title": "Checking one card against its source, rewriting it, and marking it",
+      "body": "Every card can be traced back to the line it came from, because the source line is still sitting in the notes box above the deck. Flipping a card shows the back; reading the matching line shows whether the back says what your notes say. When it does not, the card is editable in place: open Edit card, rewrite either side, and the change is stored with the deck as you type. This flashcard generator never hides the source behind another screen, and no plan is needed to correct an extraction you disagree with.",
+      "items": [
+        {
+          "title": "Mastered",
+          "body": "Mark a card Mastered once you can answer it without looking. The button in the options list toggles the whole visible set, and the count beside it shows how far through the deck you are."
+        },
+        {
+          "title": "Practice again",
+          "body": "Mark a card Practice again when you missed it. The Missed only checkbox then narrows the deck to those cards, so a second pass costs only the cards that beat you."
+        },
+        {
+          "title": "Keyboard",
+          "body": "The card itself takes focus. Space or Enter flips it, M toggles Mastered, and A toggles Practice again, so a pass through twenty cards never needs the mouse."
+        }
+      ]
+    },
+    {
+      "id": "unsupported-inputs",
+      "title": "Scanned PDFs, handwriting and other files: what the page tells you",
+      "body": "The PDF reader needs a text layer. A page that is a picture of a page, such as a scan, a phone photo or a handwriting exercise saved as PDF, has no text to read. This flashcard generator cannot turn it into cards and says so rather than returning an empty deck. Run the file through OCR first and upload the text PDF, or type the few lines worth keeping into the notes box; six good lines beat a hundred unreadable ones.",
+      "items": [
+        {
+          "title": "Another file type",
+          "body": "A file that is not a PDF gets an unsupported-file message naming what to do instead: choose a PDF, or paste the notes as text."
+        },
+        {
+          "title": "A PDF that will not open",
+          "body": "If the file is damaged, the page says it could not be read and suggests checking it in a PDF reader or pasting the text instead."
+        },
+        {
+          "title": "Long documents",
+          "body": "On the free plan a PDF over 50 pages or notes over 80,000 characters stop the run before it starts, with the excess named and the choice of splitting the document or comparing plans."
+        }
+      ]
+    },
+    {
+      "id": "csv-export",
+      "title": "Export the CSV and check both columns in a spreadsheet",
+      "body": "Download CSV writes the deck as a two-column file with the front in the first column and the back in the second, which opens directly in Excel, Numbers or Google Sheets. This export is free on every plan and needs no account, and nothing else comes with it: no formatting, no template, no hidden extra columns. Open the file, read down column A and column B, and check that every row has a front and a back. The usual fault is a line of the notes that was read as a card when it should have been skipped, or a back that keeps a stray word from the source. Fix those cards in the tool and export again.",
+      "items": [
+        {
+          "title": "What the CSV is for",
+          "body": "A two-column file is the plainest form a flashcard creator can leave behind: it opens anywhere and can be imported by spreadsheet-based tools."
+        },
+        {
+          "title": "Anki-ready TSV",
+          "body": "A direct Anki TSV export with your own card template is part of Pro, and the CSV is the free alternative; the [pricing page](/pricing/) lists what each tier adds."
+        }
+      ]
+    },
+    {
+      "id": "back-to-notes",
+      "title": "Take the corrected deck back to the notes box and keep practising",
+      "body": "Edits, marks, the deck title and your place in the deck are written to this browser, so closing the tab does not lose the set: reopen the page on the same device and the deck is where you left it. Clearing site data on that device clears the saved decks too, and nothing syncs to a second device unless you save it to an account. When you want to change the cards at the source rather than one at a time, edit the lines in the notes box and press Make cards again. That is the whole loop for turning a PDF to flashcards and notes into cards here: paste or upload, read the deck, fix the lines the rules misread, mark what you know, narrow to the missed cards, and export the two columns when the deck is worth keeping.",
+      "items": [
+        {
+          "title": "Start over",
+          "body": "The link at the bottom of the options clears the deck from the page so a new set of notes can be pasted in, without touching marks you have not saved."
+        },
+        {
+          "title": "Where the limits come from",
+          "body": "The tool, the study loop and the CSV export stay free; the paid plans raise page and character ceilings and add merged documents, card templates and TSV export."
+        }
+      ]
+    },
+    {
       "id": "pro",
       "title": "What the paid plans add",
       "body": "Free covers a single handout end to end, including export. The paid plans are for a whole unit or a whole semester of material. [Compare every plan and limit on the pricing page](/pricing/), and see the [AI flashcard maker for Anki](/ai-flashcard-maker-anki/) for Anki-ready export.",
