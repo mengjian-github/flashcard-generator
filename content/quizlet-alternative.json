@@ -1,0 +1,409 @@
+{
+  "title": "Quizlet Alternative: Notes or PDF into a Deck You Can Check",
+  "description": "A quizlet alternative that turns your notes or text PDF into cards in your browser: rule-based, free CSV export, Pro Anki TSV, no sign-up. We mark every unverified Quizlet detail as unknown.",
+  "h1": "Quizlet Alternative: Turn Your Own Notes or PDF into a Deck You Can Check",
+  "heroText": "If you are searching for a quizlet alternative, the usual reason is simple: you already have notes or a PDF and want cards made from them without paying first. Flashcard Generator does that one job in your browser: it reads your notes or a text PDF by rules, shows the cards it found in the same view, lets you flip, edit and mark them, then exports a free CSV or a Pro Anki-ready TSV. Below we compare only what we checked ourselves, mark what we did not check, and show a six-note sample you can rerun in one click.",
+  "ctas": [
+    {
+      "label": "Try the six-note sample now",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See the Anki workflow",
+      "href": "/ai-flashcard-maker-anki/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-checked",
+      "title": "What this page checked, and what it marks unknown",
+      "body": "Last checked 2 January 2027. This page is a comparison, not a press release: every claim about this tool can be checked in the page you are reading, and every item we could not confirm about Quizlet is written as unknown instead of filled in with a guess. We did not create a Quizlet account, buy a plan or run this sample inside Quizlet for this page.",
+      "items": [
+        {
+          "title": "Our side: verified on this page",
+          "body": "We can confirm what this site does because the tool, the limits and the exports are described on its own pages. On 2 January 2027 this site generated the six cards below from the six sample lines, saved marks in the browser and offered the free CSV download."
+        },
+        {
+          "title": "Quizlet side: unverified in this audit",
+          "body": "We did not test Quizlet's current pricing, free-plan limits, available import formats, account requirements, PDF or notes handling, or how it stores study data. Those items are unknown here, and no row on this page should be read as saying Quizlet lacks a feature."
+        },
+        {
+          "title": "What the comparison can still settle",
+          "body": "What it can settle is your own decision: whether you want a deck built from your notes in your browser with a free CSV export, or whether you would rather check Quizlet's current offer yourself. The table below marks the second option unknown on purpose."
+        }
+      ]
+    },
+    {
+      "id": "sample-comparison",
+      "title": "Six notes in, six cards out, with the Quizlet column left unknown",
+      "body": "The sample is the same CC0 six-line biology text used on the homepage, written for this site and released into the public domain. Left is the input exactly as it sits in the notes box. Middle is what this tool returned when the sample was run on 1 January 2027 and again on 2 January 2027. Right is the Quizlet column: we did not run the sample inside Quizlet, so it is marked unknown rather than invented.",
+      "table": {
+        "caption": "The same CC0 sample on this site and what was verified about Quizlet",
+        "columns": [
+          "Line pasted into the notes box",
+          "This tool: card it produced (verified)",
+          "Quizlet workflow (this audit)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mitosis: a division that makes identical cells",
+              "Front: Mitosis — Back: A division that makes identical cells",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "Meiosis: a division that makes four cells with half the chromosomes",
+              "Front: Meiosis — Back: A division that makes four cells with half the chromosomes",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "When does crossing over happen? During prophase I of meiosis",
+              "Front: When does crossing over happen? — Back: During prophase I of meiosis",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "Osmosis is the movement of water across a membrane",
+              "Front: Osmosis — Back: The movement of water across a membrane",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "Photosynthesis: the process plants use to turn light into chemical energy",
+              "Front: Photosynthesis — Back: The process plants use to turn light into chemical energy",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "Diffusion is the movement of particles from crowded to empty space",
+              "Front: Diffusion — Back: The movement of particles from crowded to empty space",
+              "Unknown — not tested in this audit"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Sample licence",
+          "body": "The six lines were written for this site and released as CC0, so you can copy, edit and republish them. Nothing in the sample comes from a textbook or from Quizlet."
+        },
+        {
+          "title": "Same input, same deck",
+          "body": "The generator is rule-based: running the sample again gives the same six cards in the same order, which is what makes a rerun a fair check rather than a demo."
+        }
+      ]
+    },
+    {
+      "id": "verified-facts",
+      "title": "Verified facts about this tool, unknowns about Quizlet",
+      "body": "Each left-hand cell is a fact about this site that is checked in its own pages and tool. The right-hand cell says whether the same question was verified for Quizlet in this audit. Where it reads unknown, the honest answer is that we do not know, not that Quizlet fails the test.",
+      "table": {
+        "caption": "Questions we could answer for this site on 2 January 2027",
+        "columns": [
+          "Question",
+          "This tool (verified)",
+          "Quizlet (this audit)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Does making, studying and exporting CSV need an account?",
+              "No: generate, edit, keyboard review, missed-only pass, saved progress and CSV export all work without a sign-up.",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "Does it read notes or a text PDF?",
+              "Yes: term and definition lines, 'X is Y' sentences, question lines with answers and heading-plus-definition. A scanned PDF is not read.",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "How are the cards produced?",
+              "By rules, not a language model: the same text always gives the same deck in the same order, and nothing is invented.",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "Where are the notes and deck stored?",
+              "In this browser on this device; notes and PDFs are not uploaded, and nothing syncs to another device.",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "What export is free?",
+              "A two-column CSV of front and back, with no template and no extra columns.",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "What export is paid?",
+              "Pro adds an Anki-ready TSV with custom card templates, at $7.99 a month or $79.90 a year.",
+              "Unknown — not tested in this audit"
+            ]
+          },
+          {
+            "cells": [
+              "What are the free run limits?",
+              "50 pages and 80,000 characters per run; Pro raises this to 200 pages and 250,000 characters.",
+              "Unknown — not tested in this audit"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Why we do not print Quizlet prices",
+          "body": "Pricing and plan limits change; a number copied without checking would be stale and could mislead your decision. If a price matters to you, read it on Quizlet's own page on the day you decide."
+        },
+        {
+          "title": "Not affiliated",
+          "body": "Flashcard Generator is independent and is not affiliated with, sponsored by or endorsed by Quizlet or Anki; those names are used only to describe the comparison and the export format."
+        }
+      ]
+    },
+    {
+      "id": "exports",
+      "title": "Free CSV, Pro Anki TSV: which file is which",
+      "body": "Both exports come from the same deck you just checked. The free CSV is a two-column file, front then back, with nothing else in it: no template, no extra columns, no account. It opens in Excel, Numbers or Google Sheets and can be taken into Anki through a spreadsheet import. Pro adds a direct Anki-ready TSV file written for Anki's import screen, with your own card templates, and raises a run to 200 pages, 250,000 characters, 5 documents per deck and 50 saved decks. [Every plan and limit is on the pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "CSV is the free file",
+          "body": "A CSV is plain text with commas between columns, so it opens anywhere. It is not an Anki package and does not carry a card template; it is the file you inspect in a spreadsheet before you import it anywhere."
+        },
+        {
+          "title": "Anki TSV is the Pro file",
+          "body": "A TSV is tab-separated and is written for Anki's import screen, with custom card templates on the paid plan. If Anki is your destination, the [Anki workflow page](/ai-flashcard-maker-anki/) explains the import path in more detail."
+        },
+        {
+          "title": "Same deck, two exits",
+          "body": "Nothing is locked away from the free export: you can generate, edit, flip with the keyboard, mark Mastered or Practice again, re-drill missed cards and keep progress in this browser without paying. The paid plan changes export format and ceilings, not the study loop."
+        }
+      ]
+    },
+    {
+      "id": "rerun",
+      "title": "Rerun the sample in the browser, step by step",
+      "body": "You do not need an account to reproduce the comparison. The sample is built into the tool, and the result is deterministic, so your six cards should match the middle column above.",
+      "items": [
+        {
+          "title": "Step 1: open the tool",
+          "body": "Go to [the Flashcard Generator homepage](/) and find the notes box in the white tool card."
+        },
+        {
+          "title": "Step 2: fill the sample",
+          "body": "Press Try a sample. The notes box fills with the six CC0 lines, and six cards appear below it in the same click."
+        },
+        {
+          "title": "Step 3: check the six cards",
+          "body": "Compare each front and back with the table above. Flip with Space or Enter; the back should match the middle column word for word apart from the capitalised first letter."
+        },
+        {
+          "title": "Step 4: edit and mark",
+          "body": "Mark a card Mastered with M or Practice again with A, then tick Missed only to see the cards you missed. Marks and your place are saved in this browser."
+        },
+        {
+          "title": "Step 5: export",
+          "body": "Use Download CSV for the free two-column file. Anki-ready TSV and custom templates are part of Pro; the [AI flashcard maker for Anki](/ai-flashcard-maker-anki/) page explains how those files go into Anki."
+        },
+        {
+          "title": "Step 6: swap in your own notes",
+          "body": "Press Start over, paste your notes as Term: definition or a question with its answer, and press Make cards. If your notes are a text PDF, choose the PDF instead; a scan will not be read."
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who this tool suits, and who should look elsewhere",
+      "body": "This tool suits a student who already has material: lecture notes, a glossary, a handout saved as a text PDF, or a list of questions and answers typed in class. It suits the revision week before a test, when the fastest useful deck is the one made from the page in front of you. It does not suit someone who wants a ready-made deck from a publisher, a class set shared by a teacher, a mobile app with spaced-repetition scheduling built in, or a scanned workbook with no text layer. It also does not replace Anki's own scheduler: this page makes the deck and lets you drill it here; if you want Anki to schedule reviews, export the Anki-ready TSV on Pro and import it there.",
+      "items": [
+        {
+          "title": "Good fit: your own notes",
+          "body": "If your notes already use colons for definitions or questions with answers, extraction is quick and every card can be traced back to a line."
+        },
+        {
+          "title": "Poor fit: publisher content",
+          "body": "If the cards have to match a printed set or a teacher's deck exactly, edit the deck card by card here or make it in the source material first."
+        },
+        {
+          "title": "Poor fit: handwriting and scans",
+          "body": "A photo of a notebook is an image, not text. This page will not turn handwriting into cards."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits: what this tool does not do",
+      "body": "If you want a quizlet alternative because your notes are already written, this page is for you. If your course needs features this page does not have, check Quizlet's current offer before you switch. Either way, here are the limits of what this tool does and what this page claims.",
+      "items": [
+        {
+          "title": "Scanned PDFs and photos",
+          "body": "A scanned page or a phone photo has no text layer, so the rules have nothing to read. Run OCR first or paste the important lines into the notes box."
+        },
+        {
+          "title": "Long files",
+          "body": "Free stops a run over 50 pages or 80,000 characters before it starts and names the excess. Split the document or compare the paid ceilings."
+        },
+        {
+          "title": "Browser storage",
+          "body": "Decks, edits and marks stay in this browser on this device. Clearing site data clears them, and nothing syncs to another device."
+        },
+        {
+          "title": "Not a question bank",
+          "body": "This site does not supply its own flashcards, textbook content or classes. Every card comes from text you provide."
+        },
+        {
+          "title": "Unknowns stay unknown",
+          "body": "Quizlet's current prices, free limits, import formats and data practices were not audited here. If those decide your choice, read them at the source on the day you choose."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting when a rerun does not match",
+      "body": "If the six cards you get do not look like the table, one of these usually explains it.",
+      "items": [
+        {
+          "title": "No cards found",
+          "body": "That message means the notes box was empty or held no recognisable pattern. Check that lines read Term: definition, Term is definition, or Question? Answer, then press Make cards again."
+        },
+        {
+          "title": "Fewer cards than lines",
+          "body": "Headings, page numbers, dates and plain prose are skipped on purpose. The rules prefer leaving a line alone to guessing at a card."
+        },
+        {
+          "title": "A scanned PDF error",
+          "body": "The file has no text layer. Convert it to a text PDF, or type the six lines you actually need into the notes box."
+        },
+        {
+          "title": "Progress missing on another device",
+          "body": "Marks and decks are saved per browser, not per account. Reopen on the same device and browser; clearing site data removes them."
+        },
+        {
+          "title": "File over the limit",
+          "body": "The run stops before it starts and tells you how much is over. Split by chapter or check the [pricing page](/pricing/) for higher ceilings."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "Answers about the comparison, the sample and the two exports."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does this page compare a flashcard generator with Quizlet?",
+      "answer": "Because students searching for a cheaper or simpler way to make cards from their own notes often land on Quizlet first. We can verify what this tool does; we did not audit Quizlet, so those rows stay unknown."
+    },
+    {
+      "question": "Did you test Quizlet for this page?",
+      "answer": "No. We checked our own tool and marked every Quizlet-side item unknown. Pricing, plan limits, import formats and data handling on Quizlet should be read on Quizlet's own pages on the day you decide."
+    },
+    {
+      "question": "Can I import the free CSV into Anki?",
+      "answer": "The free CSV is a two-column front-and-back file that opens in a spreadsheet and can be mapped into Anki through a spreadsheet import. A direct Anki-ready TSV with custom templates is part of Pro; the [Anki page](/ai-flashcard-maker-anki/) explains that path."
+    },
+    {
+      "question": "Is the six-note sample really CC0?",
+      "answer": "Yes. The six biology lines were written for this site and released as CC0, so you can copy, edit and republish them. The cards above are the output of the same rules for this site."
+    },
+    {
+      "question": "What happens to my notes and PDFs?",
+      "answer": "They are read in your browser and never uploaded. Decks, edits and marks are stored in this browser on this device; clearing site data clears them, and they do not sync to another device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://flashcardgenerator.online/quizlet-alternative/#app",
+        "name": "Flashcard Generator comparison page",
+        "url": "https://flashcardgenerator.online/quizlet-alternative/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "isAccessibleForFree": true,
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7.99",
+            "priceCurrency": "USD",
+            "eligibleDuration": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "14.99",
+            "priceCurrency": "USD",
+            "eligibleDuration": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Flashcard Generator",
+          "url": "https://flashcardgenerator.online/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://flashcardgenerator.online/quizlet-alternative/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does this page compare a flashcard generator with Quizlet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We can verify what this tool does; we did not audit Quizlet, so those rows stay unknown."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Did you test Quizlet for this page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Quizlet-side items are marked unknown and should be checked on Quizlet's own pages on the day you decide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my notes and PDFs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are read in your browser and never uploaded; decks and marks stay in this browser on this device."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
