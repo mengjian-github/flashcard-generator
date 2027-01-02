@@ -218,6 +218,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <p className="fc-back-top">
           <a href="/#tool">Make a free deck now</a>
         </p>
+        <p className="fc-back-top">
+          <a href="/ai-flashcard-maker-anki/">ai flashcard maker anki</a>
+        </p>
       </div>
     </SiteShell>
   );
