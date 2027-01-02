@@ -62,6 +62,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <p className="fc-back-top">
             <a href="#tool">Back to the flashcard maker</a>
           </p>
+          <p className="fc-back-top">
+            <a href="/ai-flashcard-maker-anki/">ai flashcard maker anki</a>
+          </p>
         </div>
       </section>
     </SiteShell>
