@@ -64,6 +64,25 @@
       "lastModified": "2026-12-31"
     },
     {
+      "path": "/quizlet-alternative/",
+      "contentKey": "quizlet-alternative",
+      "title": "Quizlet Alternative: Notes or PDF into a Deck You Can Check",
+      "description": "A quizlet alternative that turns your notes or text PDF into cards in your browser: rule-based, free CSV export, Pro Anki TSV, no sign-up. We mark every unverified Quizlet detail as unknown.",
+      "index": true,
+      "canonical": "/quizlet-alternative/",
+      "navLabel": "Quizlet alternative",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": false,
+      "compositionIdOrTemplateFamily": "route:/quizlet-alternative/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-02"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Flashcard Generator Pricing: Free, Pro and Studio Plans",
